@@ -1,4 +1,4 @@
-// Portfolio · v2 
+// Portfolio · v2 — Mohamed Shehata-inspired (light mode)
 // Centered dark pill nav · massive grotesque hero · B&W portrait · iconographic contact list
 
 const Portfolio = (() => {
@@ -8,14 +8,46 @@ const Portfolio = (() => {
   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
     "accent": "#c8431f",
     "navStyle": "dark",
-    "heroLine": "fly"
+    "heroLine": "fly",
+    "displayFont": "spaceGrotesk",
+    "palette": "sage"
   } /*EDITMODE-END*/;
+
+  const FONT_OPTIONS = {
+    bricolage: { stack: "'Bricolage Grotesque', 'Inter Tight', system-ui, sans-serif", weight: '700' },
+    spaceGrotesk: { stack: "'Space Grotesk', system-ui, sans-serif", weight: '700' },
+    archivo: { stack: "'Archivo', system-ui, sans-serif", weight: '800' },
+    instrumentSerif: { stack: "'Instrument Serif', Georgia, serif", weight: '400' }
+  };
+
+  const PALETTES = {
+    cream: { paper: '#f4f1e8', paper2: '#ebe6d8', ink: '#14110d', ink2: '#2c2823', ink3: '#4d4740', muted: '#8a857a', line: 'rgba(20,17,13,0.10)', lineStrong: 'rgba(20,17,13,0.20)', pill: '#14110d', pillFg: '#f4f1e8' },
+    porcelain: { paper: '#f6f7f5', paper2: '#e9ece8', ink: '#101418', ink2: '#232a30', ink3: '#454e56', muted: '#7f8890', line: 'rgba(16,20,24,0.10)', lineStrong: 'rgba(16,20,24,0.20)', pill: '#101418', pillFg: '#f6f7f5' },
+    bone: { paper: '#efeae2', paper2: '#e2dacd', ink: '#1c1610', ink2: '#33291f', ink3: '#54483a', muted: '#8f8474', line: 'rgba(28,22,16,0.11)', lineStrong: 'rgba(28,22,16,0.22)', pill: '#1c1610', pillFg: '#efeae2' },
+    ice: { paper: '#eef2f6', paper2: '#dfe6ee', ink: '#0d1b2a', ink2: '#1f2f40', ink3: '#3e5065', muted: '#77879a', line: 'rgba(13,27,42,0.10)', lineStrong: 'rgba(13,27,42,0.20)', pill: '#0d1b2a', pillFg: '#eef2f6' },
+    sage: { paper: '#eff1ea', paper2: '#e1e5d8', ink: '#161a12', ink2: '#2a3024', ink3: '#4a5240', muted: '#828a76', line: 'rgba(22,26,18,0.10)', lineStrong: 'rgba(22,26,18,0.20)', pill: '#1c2418', pillFg: '#eff1ea' },
+    blush: { paper: '#f6efec', paper2: '#ecdfd9', ink: '#1e1412', ink2: '#362520', ink3: '#584439', muted: '#95817a', line: 'rgba(30,20,18,0.10)', lineStrong: 'rgba(30,20,18,0.20)', pill: '#1e1412', pillFg: '#f6efec' },
+    graphite: { paper: '#ececec', paper2: '#dedede', ink: '#111111', ink2: '#262626', ink3: '#484848', muted: '#828282', line: 'rgba(17,17,17,0.11)', lineStrong: 'rgba(17,17,17,0.22)', pill: '#111111', pillFg: '#ececec' },
+    midnight: { paper: '#12151c', paper2: '#1b202b', ink: '#eef0f4', ink2: '#d4d8e0', ink3: '#a8aeba', muted: '#6d7482', line: 'rgba(238,240,244,0.10)', lineStrong: 'rgba(238,240,244,0.22)', pill: '#eef0f4', pillFg: '#12151c' }
+  };
 
   // Alternate opening lines — pick via Tweaks
   const HERO_LINES = {
     fly: {
       head: <>Designing how new aircraft <span className="accent">fly.</span></>,
       lede: <>I'm an aerospace engineer with a deep passion for <span className="accent-soft">aviation</span> — building the <span className="accent-soft">flight dynamics models</span>, <span className="accent-soft">control laws</span> and <span className="accent-soft">engineering simulators</span> that take VTOL aircraft from clean-sheet design to <span className="accent-soft">certified flight</span>. A decade across rotorcraft research, real-time simulation and flight test.</>
+    },
+    flightworthy: {
+      head: <>Making new aircraft <span className="accent">flightworthy.</span></>,
+      lede: <>Flight physics engineer at <span className="accent-soft">Volocopter</span>, working on the <span className="accent-soft">VoloCity</span> and <span className="accent-soft">XPro</span> eVTOL programmes. I model how aircraft fly, design the laws that keep them stable, and build the simulators that prove it — through certification under EASA SC-VTOL.</>
+    },
+    earnWings: {
+      head: <>Helping the next generation of aircraft <span className="accent">earn their wings.</span></>,
+      lede: <>Aviation has been the thing since I was a kid. Today I'm a flight physics engineer building the <span className="accent-soft">dynamics models</span>, <span className="accent-soft">control laws</span> and <span className="accent-soft">simulators</span> behind two electric VTOL programmes — taking aircraft from a clean sheet of paper to the moment they're cleared to fly.</>
+    },
+    physics: {
+      head: <>Flight physics for the aircraft of <span className="accent">tomorrow.</span></>,
+      lede: <>I'm a flight simulation engineer at <span className="accent-soft">Volocopter</span>. My work sits where aerodynamics meets the control loop — flight dynamics modeling, control law design and engineering simulators that take <span className="accent-soft">VTOL aircraft</span> from prototype to <span className="accent-soft">certification</span>. A decade across rotorcraft research, real-time simulation and flight test.</>
     }
   };
 
@@ -213,9 +245,10 @@ const Portfolio = (() => {
             <span className="pf-hero-strip-k" style={{ fontSize: "15px" }}>Based</span>
             <span className="pf-hero-strip-v" style={{ fontSize: "15px" }}>Karlsruhe, DE</span>
           </div>
-          <div className="pf-hero-strip-item">
-            <span className="pf-hero-strip-k"style={{ fontSize: "15px" }}>Since</span>
-            <span className="pf-hero-strip-v"style={{ fontSize: "15px" }}>Dec 2021</span>
+          <div className="pf-hero-strip-item" style={{ fontSize: "15px" }}>
+            <span className="pf-hero-strip-k" style={{ fontSize: "15px" }}>Since</span>
+            <span style={{ color: "#161A12", fontWeight: 600 }}>Dec 2021</span>
+            <span className="pf-hero-strip-v"></span>
           </div>
           <div className="pf-hero-strip-item">
             <span className="pf-hero-strip-k" style={{ fontSize: "15px" }}>Education</span>
@@ -721,7 +754,22 @@ const Portfolio = (() => {
     const [tweaks, setTweak] = (window.useTweaks || ((d) => [d, () => {}]))(TWEAK_DEFAULTS);
 
     useEffect(() => {
-      document.documentElement.style.setProperty('--pf-accent', tweaks.accent);
+      const r = document.documentElement.style;
+      r.setProperty('--pf-accent', tweaks.accent);
+      const f = FONT_OPTIONS[tweaks.displayFont] || FONT_OPTIONS.bricolage;
+      r.setProperty('--pf-display', f.stack);
+      r.setProperty('--pf-display-weight', f.weight);
+      const p = PALETTES[tweaks.palette] || PALETTES.cream;
+      r.setProperty('--pf-paper', p.paper);
+      r.setProperty('--pf-paper-2', p.paper2);
+      r.setProperty('--pf-ink', p.ink);
+      r.setProperty('--pf-ink-2', p.ink2);
+      r.setProperty('--pf-ink-3', p.ink3);
+      r.setProperty('--pf-muted', p.muted);
+      r.setProperty('--pf-line', p.line);
+      r.setProperty('--pf-line-strong', p.lineStrong);
+      r.setProperty('--pf-pill', p.pill);
+      r.setProperty('--pf-pill-fg', p.pillFg);
     }, [tweaks]);
 
     const TP = window.TweaksPanel;
@@ -756,9 +804,31 @@ const Portfolio = (() => {
             }
             onChange={(v) => setTweak('heroLine', v)} />}
             </TS>
+            <TS label="Type">
+              {TSel && <TSel label="Display font" value={tweaks.displayFont}
+            options={[
+            { label: "Bricolage Grotesque — current", value: "bricolage" },
+            { label: "Space Grotesk — technical", value: "spaceGrotesk" },
+            { label: "Archivo — bold poster", value: "archivo" },
+            { label: "Instrument Serif — editorial", value: "instrumentSerif" }]
+            }
+            onChange={(v) => setTweak('displayFont', v)} />}
+            </TS>
             <TS label="Color">
+              {TSel && <TSel label="Paper & ink" value={tweaks.palette}
+            options={[
+            { label: "Cream — warm paper (current)", value: "cream" },
+            { label: "Porcelain — cool neutral", value: "porcelain" },
+            { label: "Bone — deeper warm tan", value: "bone" },
+            { label: "Ice — cool blue-gray", value: "ice" },
+            { label: "Sage — soft green-gray", value: "sage" },
+            { label: "Blush — warm rose tint", value: "blush" },
+            { label: "Graphite — pure neutral gray", value: "graphite" },
+            { label: "Midnight — dark mode", value: "midnight" }]
+            }
+            onChange={(v) => setTweak('palette', v)} />}
               <TC label="Accent" value={tweaks.accent}
-            options={['#c8431f', '#1f5fa8', '#1f7a4a', '#2c2823', '#a02645']}
+            options={['#c8431f', '#1f5fa8', '#1f7a4a', '#2c2823', '#a02645', '#b8860b', '#e2725b', '#4a7a8c']}
             onChange={(v) => setTweak('accent', v)} />
             </TS>
           </TP>
