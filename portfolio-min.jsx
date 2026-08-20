@@ -6,19 +6,23 @@ const Portfolio = (() => {
   const { useEffect, useState, useRef } = React;
 
   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-    "accent": "#c8431f",
+    "accent": "#71716a",
     "navStyle": "dark",
     "heroLine": "fly",
-    "displayFont": "spaceGrotesk",
-    "palette": "sage",
-    "heroBg": "shadow"
+    "displayFont": "sfPro",
+    "palette": "concrete",
+    "heroBg": "shadow",
+    "themeStyle": "industrial",
+    "rotorSize": "huge",
+    "creditStyle": "tooltip"
   } /*EDITMODE-END*/;
 
   const FONT_OPTIONS = {
     bricolage: { stack: "'Bricolage Grotesque', 'Inter Tight', system-ui, sans-serif", weight: '700' },
     spaceGrotesk: { stack: "'Space Grotesk', system-ui, sans-serif", weight: '700' },
     archivo: { stack: "'Archivo', system-ui, sans-serif", weight: '800' },
-    instrumentSerif: { stack: "'Instrument Serif', Georgia, serif", weight: '400' }
+    instrumentSerif: { stack: "'Instrument Serif', Georgia, serif", weight: '400' },
+    sfPro: { stack: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif", weight: '700' }
   };
 
   const PALETTES = {
@@ -34,25 +38,26 @@ const Portfolio = (() => {
     blueprint: { paper: '#0f2440', paper2: '#173156', ink: '#e8eef7', ink2: '#c9d6e8', ink3: '#9db2cc', muted: '#5f7a9c', line: 'rgba(232,238,247,0.12)', lineStrong: 'rgba(232,238,247,0.24)', pill: '#e8eef7', pillFg: '#0f2440', accent: '#4fa8e8' },
     ember: { paper: '#181210', paper2: '#241a16', ink: '#f2e8e0', ink2: '#ddccc0', ink3: '#b39e8f', muted: '#7a6a5e', line: 'rgba(242,232,224,0.10)', lineStrong: 'rgba(242,232,224,0.22)', pill: '#f2e8e0', pillFg: '#181210', accent: '#e8632c' },
     mist: { paper: '#f0f1f4', paper2: '#e3e5ec', ink: '#2a2f3a', ink2: '#3d4351', ink3: '#5c6373', muted: '#9aa0ae', line: 'rgba(42,47,58,0.09)', lineStrong: 'rgba(42,47,58,0.18)', pill: '#2a2f3a', pillFg: '#f0f1f4', accent: '#7a8bd4' },
+    concrete: { paper: '#f5f5f3', paper2: '#e6e6e1', ink: '#111111', ink2: '#26261f', ink3: '#44443f', muted: '#71716a', line: 'rgba(17,17,17,0.10)', lineStrong: 'rgba(17,17,17,0.22)', pill: '#111111', pillFg: '#e9e9e6', accent: '#71716a' },
     signal: { paper: '#fafafa', paper2: '#ededed', ink: '#0a0a0a', ink2: '#1f1f1f', ink3: '#3d3d3d', muted: '#7d7d7d', line: 'rgba(10,10,10,0.12)', lineStrong: 'rgba(10,10,10,0.26)', pill: '#0a0a0a', pillFg: '#fafafa', accent: '#e63311' }
   };
 
   // Alternate opening lines — pick via Tweaks
   const HERO_LINES = {
     fly: {
-      head: <>Designing how new aircraft <span className="accent">fly.</span></>,
-      lede: <>I'm an aerospace engineer with a deep passion for <span className="accent-soft">aviation</span> — building the <span className="accent-soft">flight dynamics models</span>, <span className="accent-soft">control laws</span> and <span className="accent-soft">engineering simulators</span> that take VTOL aircraft from clean-sheet design to <span className="accent-soft">certified flight</span>. A decade across rotorcraft research, real-time simulation and flight test.</>
+      head: <>Designing how new aircraft <span className="accent">fly</span></>,
+      lede: <>I'm an aerospace engineer with a deep passion for <span className="accent-soft" style={{ color: "#44443F" }}>aviation</span> — building the <span className="accent-soft" style={{ color: "#000000" }}>flight dynamics models</span>, <span className="accent-soft" style={{ color: "#000000" }}>control laws</span> and <span className="accent-soft" style={{ color: "#000000" }}>engineering simulators</span> that take VTOL aircraft from clean-sheet design to <span className="accent-soft" style={{ color: "#44443F" }}>certified flight</span>. A decade across rotorcraft research, real-time simulation and flight test.</>
     },
     flightworthy: {
-      head: <>Making new aircraft <span className="accent">flightworthy.</span></>,
+      head: <>Making new aircraft <span className="accent">flightworthy</span></>,
       lede: <>Flight physics engineer at <span className="accent-soft">Volocopter</span>, working on the <span className="accent-soft">VoloCity</span> and <span className="accent-soft">XPro</span> eVTOL programmes. I model how aircraft fly, design the laws that keep them stable, and build the simulators that prove it — through certification under EASA SC-VTOL.</>
     },
     earnWings: {
-      head: <>Helping the next generation of aircraft <span className="accent">earn their wings.</span></>,
+      head: <>Helping the next generation of aircraft <span className="accent">earn their wings</span></>,
       lede: <>Aviation has been the thing since I was a kid. Today I'm a flight physics engineer building the <span className="accent-soft">dynamics models</span>, <span className="accent-soft">control laws</span> and <span className="accent-soft">simulators</span> behind two electric VTOL programmes — taking aircraft from a clean sheet of paper to the moment they're cleared to fly.</>
     },
     physics: {
-      head: <>Flight physics for the aircraft of <span className="accent">tomorrow.</span></>,
+      head: <>Flight physics for the aircraft of <span className="accent">tomorrow</span></>,
       lede: <>I'm a flight simulation engineer at <span className="accent-soft">Volocopter</span>. My work sits where aerodynamics meets the control loop — flight dynamics modeling, control law design and engineering simulators that take <span className="accent-soft">VTOL aircraft</span> from prototype to <span className="accent-soft">certification</span>. A decade across rotorcraft research, real-time simulation and flight test.</>
     }
   };
@@ -199,9 +204,16 @@ const Portfolio = (() => {
     };
     return (
       <nav className={`pf-navbar ${menuOpen ? 'is-open' : ''}`}>
-        <div className="pf-navbar-bar">
+        <div className="pf-navbar-menu">
+          {SECTIONS.map(([id, name]) =>
+          <a key={id} href={`#${id}`} onClick={click(id)}
+          className={`pf-navbar-menu-link ${active === id ? 'is-active' : ''}`}>{name}</a>
+          )}
+          <a href="#contact" onClick={click('contact')} className="pf-navbar-menu-link pf-navbar-menu-cta">Let's Talk</a>
+        </div>
+        <div className="pf-navbar-bar" style={{ justifyContent: "center", alignItems: "center" }}>
           <a href="#top" onClick={click('top')} className="pf-navbar-brand">
-            Praneet Vayalali<span className="dot">.</span>
+            Praneet Vayalali
           </a>
           <div className="pf-navbar-links">
             {SECTIONS.map(([id, name]) =>
@@ -215,25 +227,19 @@ const Portfolio = (() => {
             <span></span><span></span><span></span>
           </button>
         </div>
-        <div className="pf-navbar-menu">
-          {SECTIONS.map(([id, name]) =>
-          <a key={id} href={`#${id}`} onClick={click(id)}
-          className={`pf-navbar-menu-link ${active === id ? 'is-active' : ''}`}>{name}</a>
-          )}
-          <a href="#contact" onClick={click('contact')} className="pf-navbar-menu-link pf-navbar-menu-cta">Let's Talk</a>
-        </div>
       </nav>);
 
   }
 
-  function Hero({ lineKey = 'fly', bgKey = 'shadow' }) {
+  function Hero({ lineKey = 'fly', bgKey = 'shadow', creditStyle = 'footer' }) {
     const line = HERO_LINES[lineKey] || HERO_LINES.fly;
     const bgSrc = bgKey === 'closeup' ? 'images/volocity-closeup.jpg' : bgKey === 'vertiport' ? 'images/volocity-vertiport.jpg' : 'images/volocity-shadow.jpg';
     return (
       <section id="top" className="pf-hero">
         <div className={'pf-hero-bg' + (bgKey !== 'shadow' ? ' pf-hero-bg--closeup' : '')} aria-hidden="true"><img src={bgSrc} alt=""/></div>
+        {creditStyle === 'onimage' && <span className="pf-img-credit pf-img-credit-hero">Image © Volocopter GmbH</span>}
         <Reveal>
-          <div className="pf-kicker">Introduction</div>
+          <div className="pf-kicker">FLIGHT SCIENCE ENGINEER</div>
         </Reveal>
 
         <Reveal delay={80}>
@@ -246,32 +252,50 @@ const Portfolio = (() => {
 
         <Reveal delay={220} className="pf-hero-strip">
           <div className="pf-hero-strip-item">
-            <span className="pf-hero-strip-k" style={{ height: "24px", fontSize: "15px" }}>Currently</span>
-            <span className="pf-hero-strip-v" style={{ fontSize: "15px" }}>VOLOCOPTER TECHNOLOGIES GMBH</span>
+            <span className="pf-hero-strip-k">Currently</span>
+            <span className="pf-hero-strip-v">Volocopter Technologies GmbH</span>
           </div>
           <div className="pf-hero-strip-item">
-            <span className="pf-hero-strip-k" style={{ fontSize: "15px" }}>Based</span>
-            <span className="pf-hero-strip-v" style={{ fontSize: "15px" }}>Karlsruhe, DE</span>
-          </div>
-          <div className="pf-hero-strip-item" style={{ fontSize: "15px" }}>
-            <span className="pf-hero-strip-k" style={{ fontSize: "15px" }}>Since</span>
-            <span style={{ color: "#161A12", fontWeight: 600 }}>Dec 2021</span>
-            <span className="pf-hero-strip-v"></span>
+            <span className="pf-hero-strip-k">Based</span>
+            <span className="pf-hero-strip-v">Karlsruhe, DE</span>
           </div>
           <div className="pf-hero-strip-item">
-            <span className="pf-hero-strip-k" style={{ fontSize: "15px" }}>Education</span>
-            <span className="pf-hero-strip-v" style={{ fontSize: "15px" }}>PhD · RPI · 2021</span>
+            <span className="pf-hero-strip-k">Since</span>
+            <span className="pf-hero-strip-v">Dec 2021</span>
+          </div>
+          <div className="pf-hero-strip-item">
+            <span className="pf-hero-strip-k">Education</span>
+            <span className="pf-hero-strip-v">PhD · RPI · 2021</span>
           </div>
         </Reveal>
 
-        <Reveal delay={300} className="pf-hero-actions">
-          <a href={D.cv} download className="pf-navbar-cta is-active" style={{ justifyContent: "flex-start", textAlign: "center", width: "170px", fontSize: "15px" }}>
-            Download CV
-            <Icon.download />
-          </a>
-        </Reveal>
+        <Reveal delay={300} className="pf-hero-actions"></Reveal>
+        <a href={D.cv} download target="_blank" rel="noopener noreferrer" className="pf-navbar-cta is-active" style={{ fontSize: "15px", textAlign: "center" }}>
+          Download CV
+          <Icon.download />
+        </a>
       </section>);
 
+  }
+
+  function RotorBg({ creditStyle = 'footer' }) {
+    const ref = useRef(null);
+    useEffect(() => {
+      let raf = 0;
+      const update = () => {
+        raf = 0; const el = ref.current; if (!el) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        el.style.transform = 'rotate(' + (-(window.scrollY / Math.max(1, max)) * 360) + 'deg)';
+        const wrap = el.parentElement;
+        const show = window.scrollY > window.innerHeight * 0.5;
+        wrap.style.opacity = show ? '' : '0';
+      };
+      const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+      update();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      return () => { window.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf); };
+    }, []);
+    return <div className="pf-rotor-bg" aria-hidden="true"><img src="images/rotor-isolated-hd.png" ref={ref} alt=""/>{creditStyle === 'onimage' && <span className="pf-img-credit pf-img-credit-rotor">Render: Henry Chervenka</span>}</div>;
   }
 
   function SectionHead({ kicker, title, accent, aside }) {
@@ -294,7 +318,7 @@ const Portfolio = (() => {
 
   }
 
-  function Capabilities() {
+  function Capabilities({ creditStyle = 'footer' }) {
     const cards = [
     {
       kind: 'icon',
@@ -357,7 +381,8 @@ const Portfolio = (() => {
 
     return (
       <section id="practice" className="pf-section pf-cap-section">
-        <SectionHead kicker="What I do" title="Flight dynamics, control" accent="& simulation." />
+        <RotorBg creditStyle={creditStyle} />
+        <SectionHead kicker="What I do" title="Flight dynamics, control" accent="& simulation" />
         <div className="pf-cap-grid">
           {cards.map((c, i) =>
           <Reveal key={i} delay={i * 60} className={`pf-cap-card pf-cap-kind-${c.kind}`}>
@@ -486,7 +511,7 @@ const Portfolio = (() => {
 
     return (
       <section id="work" className="pf-section pf-fp-section">
-        <SectionHead kicker="Selected Projects" title="Built across" accent="a decade." aside={`${projects.length} of many.`} />
+        <SectionHead kicker="Selected Projects" title="Built across" accent="a decade" aside={`${projects.length} of many.`} />
         <div className="pf-fp">
           {projects.map((p, i) =>
           <Reveal key={i} delay={i * 60} className="pf-fp-row">
@@ -529,7 +554,7 @@ const Portfolio = (() => {
         <SectionHead
           kicker="Past Research"
           title="A decade of"
-          accent="rotorcraft."
+          accent="rotorcraft"
           aside={`${D.research.length} programmes`} />
         <div className="pf-rsx">
           {D.research.map((r, i) =>
@@ -556,7 +581,7 @@ const Portfolio = (() => {
         <SectionHead
           kicker="Writing & Awards"
           title="Peer-reviewed"
-          accent="work."
+          accent="work"
           aside={`${journal.length}J · ${conference.length}C · ${D.publications.awards.length}A`} />
         <Reveal>
           <div className="pf-pub-block">
@@ -607,7 +632,7 @@ const Portfolio = (() => {
     const groups = D.skills;
     return (
       <section id="stack" className="pf-section">
-        <SectionHead kicker="Skills" title="Tools, languages," accent="standards." />
+        <SectionHead kicker="Skills" title="Tools, languages," accent="standards" />
         <Reveal>
           <p className="pf-practice-lede">
             A working list of what I use day-to-day — and a sense of where I focus.
@@ -646,7 +671,7 @@ const Portfolio = (() => {
   function CV() {
     return (
       <section id="cv" className="pf-section">
-        <SectionHead kicker="Education" title="Schools &" accent="theses." aside={`${D.education.length} degrees`} />
+        <SectionHead kicker="Education" title="Schools &" accent="theses" aside={`${D.education.length} degrees`} />
         <div className="pf-edu">
           {D.education.map((e, i) =>
           <Reveal key={i} delay={i * 40} className="pf-edu-row">
@@ -661,7 +686,7 @@ const Portfolio = (() => {
           )}
         </div>
         <Reveal className="pf-cv-foot" delay={120}>
-          <a href={D.cv} download className="pf-navbar-cta is-active" style={{ width: "160px", textAlign: "center", fontSize: "15px" }}>
+          <a href={D.cv} download className="pf-navbar-cta is-active" style={{ textAlign: "center", fontSize: "15px" }}>
             Download CV
             <Icon.download />
           </a>
@@ -670,14 +695,14 @@ const Portfolio = (() => {
 
   }
 
-  function Contact() {
+  function Contact({ creditStyle = 'footer' }) {
     const back = (e) => {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     return (
       <section id="contact" className="pf-section">
-        <SectionHead kicker="Contact" title="Build something that" accent="matters." />
+        <SectionHead kicker="Contact" title="Build something that" accent="matters" />
         <div className="pf-contact">
           <Reveal className="pf-contact-portrait">
             <img src="images/praneet-headshot.png" alt="Praneet Vayalali" />
@@ -723,7 +748,15 @@ const Portfolio = (() => {
           </button>
           <div className="pf-footer-meta">
             <span>© {new Date().getFullYear()} Praneet Vayalali</span>
-            <span className="pf-footer-credit">UH-60 drawing: Wikimedia Commons, CC BY-SA 4.0</span>
+            {creditStyle === 'tooltip' && <span className="pf-footer-credit" title="Hero image: Volocopter GmbH · Rotor render: Henry Chervenka" style={{ cursor: "help" }}>Image credits</span>}
+            {creditStyle === 'footer' && <span className="pf-footer-credit">Hero image: Volocopter GmbH · Rotor render: Henry Chervenka</span>}
+            {creditStyle === 'links' && <span className="pf-footer-credit">Hero image: <a href="https://www.volocopter.com" target="_blank" rel="noopener noreferrer">Volocopter GmbH</a> · Rotor render: <a href="https://www.zbrushcentral.com" target="_blank" rel="noopener noreferrer">Henry Chervenka</a></span>}
+            {creditStyle === 'colophon' &&
+            <div className="pf-colophon">
+              <span className="pf-colophon-h">Credits</span>
+              <span>Hero photography — Volocopter GmbH</span>
+              <span>Rotor head render — Henry Chervenka</span>
+            </div>}
             <a href={D.linkedin}>LinkedIn ↗</a>
             <a href={D.scholar}>Scholar ↗</a>
             <a href={`mailto:${D.email}`}>Email ↗</a>
@@ -736,7 +769,7 @@ const Portfolio = (() => {
   function Now() {
     return (
       <section className="pf-section" style={{ paddingTop: 60, borderBottom: 'none' }}>
-        <SectionHead kicker="Now" title="What I'm" accent="up to." />
+        <SectionHead kicker="Now" title="What I'm" accent="up to" />
         <div className="pf-now">
           <Reveal className="pf-now-row">
             <div className="pf-now-k">Building</div>
@@ -779,6 +812,9 @@ const Portfolio = (() => {
       r.setProperty('--pf-line-strong', p.lineStrong);
       r.setProperty('--pf-pill', p.pill);
       r.setProperty('--pf-pill-fg', p.pillFg);
+      document.body.classList.toggle('theme-industrial', tweaks.themeStyle === 'industrial');
+      const rw = { small: 1100, medium: 1400, large: 1640, huge: 2100, massive: 2600 }[tweaks.rotorSize] || 1640;
+      r.setProperty('--pf-rotor-w', rw + 'px');
     }, [tweaks]);
 
     const TP = window.TweaksPanel;
@@ -791,14 +827,14 @@ const Portfolio = (() => {
       <>
         <Navbar />
         <div className="pf-page">
-          <Hero lineKey={tweaks.heroLine} bgKey={tweaks.heroBg} />
-          <Capabilities />
+          <Hero lineKey={tweaks.heroLine} bgKey={tweaks.heroBg} creditStyle={tweaks.creditStyle} />
+          <Capabilities creditStyle={tweaks.creditStyle} />
           <Practice />
           <Work />
           <Research />
           <Writing />
           <CV />
-          <Contact />
+          <Contact creditStyle={tweaks.creditStyle} />
         </div>
 
         {TP &&
@@ -819,11 +855,36 @@ const Portfolio = (() => {
             { label: "VoloCity at the vertiport", value: "vertiport" }]
             }
             onChange={(v) => setTweak('heroBg', v)} />}
+              {TSel && <TSel label="Rotor size" value={tweaks.rotorSize}
+            options={[
+            { label: "Small — 1100px", value: "small" },
+            { label: "Medium — 1400px", value: "medium" },
+            { label: "Large — 1640px", value: "large" },
+            { label: "Huge — 2100px (current)", value: "huge" },
+            { label: "Massive — 2600px", value: "massive" }]
+            }
+            onChange={(v) => setTweak('rotorSize', v)} />}
+              {TSel && <TSel label="Image credits" value={tweaks.creditStyle}
+            options={[
+            { label: "Tooltip — hover to reveal (current)", value: "tooltip" },
+            { label: "Footer line", value: "footer" },
+            { label: "Footer with links", value: "links" },
+            { label: "On-image captions", value: "onimage" },
+            { label: "Colophon block", value: "colophon" }]
+            }
+            onChange={(v) => setTweak('creditStyle', v)} />}
             </TS>
             <TS label="Type">
+              {TSel && <TSel label="Theme style" value={tweaks.themeStyle}
+            options={[
+            { label: "Industrial — Apple × concrete", value: "industrial" },
+            { label: "Classic — pill nav, rounded", value: "classic" }]
+            }
+            onChange={(v) => setTweak('themeStyle', v)} />}
               {TSel && <TSel label="Display font" value={tweaks.displayFont}
             options={[
-            { label: "Bricolage Grotesque — current", value: "bricolage" },
+            { label: "SF Pro — Apple system", value: "sfPro" },
+            { label: "Bricolage Grotesque", value: "bricolage" },
             { label: "Space Grotesk — technical", value: "spaceGrotesk" },
             { label: "Archivo — bold poster", value: "archivo" },
             { label: "Instrument Serif — editorial", value: "instrumentSerif" }]
@@ -845,7 +906,8 @@ const Portfolio = (() => {
             { label: "Blueprint — deep navy, technical", value: "blueprint" },
             { label: "Ember — dark, warm glow", value: "ember" },
             { label: "Mist — calm, soft slate", value: "mist" },
-            { label: "Signal — stark, high contrast", value: "signal" }]
+            { label: "Signal — stark, high contrast", value: "signal" },
+            { label: "Concrete — industrial gray", value: "concrete" }]
             }
             onChange={(v) => { setTweak('palette', v); if (PALETTES[v] && PALETTES[v].accent) setTweak('accent', PALETTES[v].accent); }} />}
               <TC label="Accent" value={tweaks.accent}
