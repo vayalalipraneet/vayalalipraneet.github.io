@@ -10,7 +10,8 @@ const Portfolio = (() => {
     "navStyle": "dark",
     "heroLine": "fly",
     "displayFont": "spaceGrotesk",
-    "palette": "sage"
+    "palette": "sage",
+    "heroBg": "shadow"
   } /*EDITMODE-END*/;
 
   const FONT_OPTIONS = {
@@ -28,7 +29,12 @@ const Portfolio = (() => {
     sage: { paper: '#eff1ea', paper2: '#e1e5d8', ink: '#161a12', ink2: '#2a3024', ink3: '#4a5240', muted: '#828a76', line: 'rgba(22,26,18,0.10)', lineStrong: 'rgba(22,26,18,0.20)', pill: '#1c2418', pillFg: '#eff1ea' },
     blush: { paper: '#f6efec', paper2: '#ecdfd9', ink: '#1e1412', ink2: '#362520', ink3: '#584439', muted: '#95817a', line: 'rgba(30,20,18,0.10)', lineStrong: 'rgba(30,20,18,0.20)', pill: '#1e1412', pillFg: '#f6efec' },
     graphite: { paper: '#ececec', paper2: '#dedede', ink: '#111111', ink2: '#262626', ink3: '#484848', muted: '#828282', line: 'rgba(17,17,17,0.11)', lineStrong: 'rgba(17,17,17,0.22)', pill: '#111111', pillFg: '#ececec' },
-    midnight: { paper: '#12151c', paper2: '#1b202b', ink: '#eef0f4', ink2: '#d4d8e0', ink3: '#a8aeba', muted: '#6d7482', line: 'rgba(238,240,244,0.10)', lineStrong: 'rgba(238,240,244,0.22)', pill: '#eef0f4', pillFg: '#12151c' }
+    midnight: { paper: '#12151c', paper2: '#1b202b', ink: '#eef0f4', ink2: '#d4d8e0', ink3: '#a8aeba', muted: '#6d7482', line: 'rgba(238,240,244,0.10)', lineStrong: 'rgba(238,240,244,0.22)', pill: '#eef0f4', pillFg: '#12151c' },
+    terra: { paper: '#f0e4d3', paper2: '#e4d2b8', ink: '#241708', ink2: '#3d2a14', ink3: '#5f4a2e', muted: '#967f60', line: 'rgba(36,23,8,0.12)', lineStrong: 'rgba(36,23,8,0.24)', pill: '#241708', pillFg: '#f0e4d3', accent: '#b4541e' },
+    blueprint: { paper: '#0f2440', paper2: '#173156', ink: '#e8eef7', ink2: '#c9d6e8', ink3: '#9db2cc', muted: '#5f7a9c', line: 'rgba(232,238,247,0.12)', lineStrong: 'rgba(232,238,247,0.24)', pill: '#e8eef7', pillFg: '#0f2440', accent: '#4fa8e8' },
+    ember: { paper: '#181210', paper2: '#241a16', ink: '#f2e8e0', ink2: '#ddccc0', ink3: '#b39e8f', muted: '#7a6a5e', line: 'rgba(242,232,224,0.10)', lineStrong: 'rgba(242,232,224,0.22)', pill: '#f2e8e0', pillFg: '#181210', accent: '#e8632c' },
+    mist: { paper: '#f0f1f4', paper2: '#e3e5ec', ink: '#2a2f3a', ink2: '#3d4351', ink3: '#5c6373', muted: '#9aa0ae', line: 'rgba(42,47,58,0.09)', lineStrong: 'rgba(42,47,58,0.18)', pill: '#2a2f3a', pillFg: '#f0f1f4', accent: '#7a8bd4' },
+    signal: { paper: '#fafafa', paper2: '#ededed', ink: '#0a0a0a', ink2: '#1f1f1f', ink3: '#3d3d3d', muted: '#7d7d7d', line: 'rgba(10,10,10,0.12)', lineStrong: 'rgba(10,10,10,0.26)', pill: '#0a0a0a', pillFg: '#fafafa', accent: '#e63311' }
   };
 
   // Alternate opening lines — pick via Tweaks
@@ -220,10 +226,12 @@ const Portfolio = (() => {
 
   }
 
-  function Hero({ lineKey = 'fly' }) {
+  function Hero({ lineKey = 'fly', bgKey = 'shadow' }) {
     const line = HERO_LINES[lineKey] || HERO_LINES.fly;
+    const bgSrc = bgKey === 'closeup' ? 'images/volocity-closeup.jpg' : bgKey === 'vertiport' ? 'images/volocity-vertiport.jpg' : 'images/volocity-shadow.jpg';
     return (
       <section id="top" className="pf-hero">
+        <div className={'pf-hero-bg' + (bgKey !== 'shadow' ? ' pf-hero-bg--closeup' : '')} aria-hidden="true"><img src={bgSrc} alt=""/></div>
         <Reveal>
           <div className="pf-kicker">Introduction</div>
         </Reveal>
@@ -715,6 +723,7 @@ const Portfolio = (() => {
           </button>
           <div className="pf-footer-meta">
             <span>© {new Date().getFullYear()} Praneet Vayalali</span>
+            <span className="pf-footer-credit">UH-60 drawing: Wikimedia Commons, CC BY-SA 4.0</span>
             <a href={D.linkedin}>LinkedIn ↗</a>
             <a href={D.scholar}>Scholar ↗</a>
             <a href={`mailto:${D.email}`}>Email ↗</a>
@@ -782,7 +791,7 @@ const Portfolio = (() => {
       <>
         <Navbar />
         <div className="pf-page">
-          <Hero lineKey={tweaks.heroLine} />
+          <Hero lineKey={tweaks.heroLine} bgKey={tweaks.heroBg} />
           <Capabilities />
           <Practice />
           <Work />
@@ -803,6 +812,13 @@ const Portfolio = (() => {
             { label: "Flight physics for tomorrow.", value: "physics" }]
             }
             onChange={(v) => setTweak('heroLine', v)} />}
+              {TSel && <TSel label="Background image" value={tweaks.heroBg}
+            options={[
+            { label: "VoloCity shadow on pavement", value: "shadow" },
+            { label: "VoloCity rotor closeup", value: "closeup" },
+            { label: "VoloCity at the vertiport", value: "vertiport" }]
+            }
+            onChange={(v) => setTweak('heroBg', v)} />}
             </TS>
             <TS label="Type">
               {TSel && <TSel label="Display font" value={tweaks.displayFont}
@@ -824,9 +840,14 @@ const Portfolio = (() => {
             { label: "Sage — soft green-gray", value: "sage" },
             { label: "Blush — warm rose tint", value: "blush" },
             { label: "Graphite — pure neutral gray", value: "graphite" },
-            { label: "Midnight — dark mode", value: "midnight" }]
+            { label: "Midnight — dark mode", value: "midnight" },
+            { label: "Terra — earthy, sun-warmed", value: "terra" },
+            { label: "Blueprint — deep navy, technical", value: "blueprint" },
+            { label: "Ember — dark, warm glow", value: "ember" },
+            { label: "Mist — calm, soft slate", value: "mist" },
+            { label: "Signal — stark, high contrast", value: "signal" }]
             }
-            onChange={(v) => setTweak('palette', v)} />}
+            onChange={(v) => { setTweak('palette', v); if (PALETTES[v] && PALETTES[v].accent) setTweak('accent', PALETTES[v].accent); }} />}
               <TC label="Accent" value={tweaks.accent}
             options={['#c8431f', '#1f5fa8', '#1f7a4a', '#2c2823', '#a02645', '#b8860b', '#e2725b', '#4a7a8c']}
             onChange={(v) => setTweak('accent', v)} />
