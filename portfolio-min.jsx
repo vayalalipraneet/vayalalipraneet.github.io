@@ -14,7 +14,8 @@ const Portfolio = (() => {
     "heroBg": "shadow",
     "themeStyle": "industrial",
     "rotorSize": "huge",
-    "creditStyle": "tooltip"
+    "creditStyle": "tooltip",
+    "pastWork": "timeline"
   } /*EDITMODE-END*/;
 
   const FONT_OPTIONS = {
@@ -68,8 +69,7 @@ const Portfolio = (() => {
   ['stack', 'Skills'],
   ['work', 'Projects'],
   ['research', 'Research'],
-  ['writing', 'Writing'],
-  ['cv', 'CV']];
+  ['writing', 'Writing']];
 
 
   // Scroll-spy
@@ -231,7 +231,7 @@ const Portfolio = (() => {
 
   }
 
-  function Hero({ lineKey = 'fly', bgKey = 'shadow', creditStyle = 'footer' }) {
+  function Hero({ lineKey = 'fly', bgKey = 'shadow', creditStyle = 'footer', pastWork = 'none' }) {
     const line = HERO_LINES[lineKey] || HERO_LINES.fly;
     const bgSrc = bgKey === 'closeup' ? 'images/volocity-closeup.jpg' : bgKey === 'vertiport' ? 'images/volocity-vertiport.jpg' : 'images/volocity-shadow.jpg';
     return (
@@ -239,7 +239,7 @@ const Portfolio = (() => {
         <div className={'pf-hero-bg' + (bgKey !== 'shadow' ? ' pf-hero-bg--closeup' : '')} aria-hidden="true"><img src={bgSrc} alt=""/></div>
         {creditStyle === 'onimage' && <span className="pf-img-credit pf-img-credit-hero">Image © Volocopter GmbH</span>}
         <Reveal>
-          <div className="pf-kicker">FLIGHT SCIENCE ENGINEER</div>
+          <div className="pf-kicker"><span style={{ fontSize: "15px" }}>SR. GUIDANCE, NAVIGATION & CONTROL ENGINEER</span></div>
         </Reveal>
 
         <Reveal delay={80}>
@@ -253,27 +253,34 @@ const Portfolio = (() => {
         <Reveal delay={220} className="pf-hero-strip">
           <div className="pf-hero-strip-item">
             <span className="pf-hero-strip-k">Currently</span>
-            <span className="pf-hero-strip-v">Volocopter Technologies GmbH</span>
+            <span className="pf-hero-strip-v">ARCHER AVIATION</span>
           </div>
           <div className="pf-hero-strip-item">
             <span className="pf-hero-strip-k">Based</span>
-            <span className="pf-hero-strip-v">Karlsruhe, DE</span>
+            <span className="pf-hero-strip-v">Munich, DE</span>
           </div>
           <div className="pf-hero-strip-item">
             <span className="pf-hero-strip-k">Since</span>
-            <span className="pf-hero-strip-v">Dec 2021</span>
+            <span className="pf-hero-strip-v">Oct 2026</span>
           </div>
           <div className="pf-hero-strip-item">
             <span className="pf-hero-strip-k">Education</span>
             <span className="pf-hero-strip-v">PhD · RPI · 2021</span>
           </div>
+          {pastWork === 'previously' &&
+          <div className="pf-hero-strip-item">
+            <span className="pf-hero-strip-k">Previously</span>
+            <span className="pf-hero-strip-v">Volocopter · 2021–26</span>
+          </div>}
         </Reveal>
+        {pastWork === 'timeline' &&
+        <Reveal delay={260} className="pf-timeline">
+          <div className="pf-timeline-node"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2016–21</span><span className="pf-timeline-n">PHD · RENSSELAER POLYTECHNIC INSTITUTE<span style={{ letterSpacing: "0.96px" }}> · NY</span></span></div>
+          <div className="pf-timeline-node"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2021–26</span><span className="pf-timeline-n">VOLOCOPTER TECHNOLOGIES · FLIGHT SCIENCE<span style={{ letterSpacing: "0.96px" }}> · DE</span></span></div>
+          <div className="pf-timeline-node is-now"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2026–</span><span className="pf-timeline-n">ARCHER AVIATION · GNC<span style={{ color: "#26261f", fontWeight: 500, letterSpacing: "0.96px" }}> · DE</span></span></div>
+        </Reveal>}
 
-        <Reveal delay={300} className="pf-hero-actions"></Reveal>
-        <a href={D.cv} download target="_blank" rel="noopener noreferrer" className="pf-navbar-cta is-active" style={{ fontSize: "15px", textAlign: "center" }}>
-          Download CV
-          <Icon.download />
-        </a>
+
       </section>);
 
   }
@@ -405,9 +412,10 @@ const Portfolio = (() => {
 
   }
 
-  function Work() {
+  function Work({ pastWork = 'none' }) {
     const projects = [
     {
+      era: 'VOLOCOPTER · 2021–26',
       tag: 'LIVE · VOLOCITY',
       tagColor: 'green',
       icon:
@@ -428,6 +436,7 @@ const Portfolio = (() => {
       cta: { label: 'Learn more about Volocopter', href: 'https://www.volocopter.com' }
     },
     {
+      era: 'VOLOCOPTER · 2021–26',
       tag: 'VIDEO · VOLOCOPTER',
       tagColor: 'accent',
       icon:
@@ -471,6 +480,7 @@ const Portfolio = (() => {
       cta: null
     },
     {
+      era: 'RPI · 2016–21',
       tag: 'PhD · RPI',
       tagColor: 'dark',
       icon:
@@ -490,6 +500,7 @@ const Portfolio = (() => {
       cta: { label: 'Read on Google Scholar', href: D.scholar }
     },
     {
+      era: 'RPI · 2016–21',
       tag: '3rd Place · VFS 36',
       tagColor: 'accent',
       icon:
@@ -520,6 +531,7 @@ const Portfolio = (() => {
               </div>
               <div className="pf-fp-body">
                 <span className={`pf-fp-tag pf-fp-tag-${p.tagColor}`}>{p.tag}</span>
+                {pastWork === 'eratags' && p.era && <span className="pf-fp-tag pf-fp-era">{p.era}</span>}
                 <h3>{p.title}</h3>
                 <div className="pf-fp-sub" style={{ fontSize: "20px" }}>{p.sub}</div>
                 {p.body.map((b, j) => <p key={j} style={{ fontSize: "20px" }}>{b}</p>)}
@@ -685,12 +697,6 @@ const Portfolio = (() => {
             </Reveal>
           )}
         </div>
-        <Reveal className="pf-cv-foot" delay={120}>
-          <a href={D.cv} download className="pf-navbar-cta is-active" style={{ textAlign: "center", fontSize: "15px" }}>
-            Download CV
-            <Icon.download />
-          </a>
-        </Reveal>
       </section>);
 
   }
@@ -705,8 +711,8 @@ const Portfolio = (() => {
         <SectionHead kicker="Contact" title="Build something that" accent="matters" />
         <div className="pf-contact">
           <Reveal className="pf-contact-portrait">
-            <img src="images/praneet-headshot.png" alt="Praneet Vayalali" />
-            <div className="pf-contact-portrait-cap">Karlsruhe · 2026</div>
+            <img src="images/praneet-headshot.jpeg" alt="Praneet Vayalali" />
+            <div className="pf-contact-portrait-cap">Munich · 2026</div>
           </Reveal>
           <Reveal delay={80} className="pf-channels">
             <div className="pf-channels-hd" style={{ fontSize: "20px" }}>Direct channels</div>
@@ -777,7 +783,7 @@ const Portfolio = (() => {
           </Reveal>
           <Reveal delay={40} className="pf-now-row">
             <div className="pf-now-k">At</div>
-            <div className="pf-now-v"><a href="https://www.volocopter.com">Volocopter Technologies GmbH</a> — since Dec 2021.</div>
+            <div className="pf-now-v"><a href="https://archer.com">Archer Aviation</a> — Sr. GNC Engineer, from Oct 2026. Previously <a href="https://www.volocopter.com">Volocopter</a>, 2021–2026.</div>
           </Reveal>
           <Reveal delay={80} className="pf-now-row">
             <div className="pf-now-k">Lately</div>
@@ -827,10 +833,10 @@ const Portfolio = (() => {
       <>
         <Navbar />
         <div className="pf-page">
-          <Hero lineKey={tweaks.heroLine} bgKey={tweaks.heroBg} creditStyle={tweaks.creditStyle} />
+          <Hero lineKey={tweaks.heroLine} bgKey={tweaks.heroBg} creditStyle={tweaks.creditStyle} pastWork={tweaks.pastWork} />
           <Capabilities creditStyle={tweaks.creditStyle} />
           <Practice />
-          <Work />
+          <Work pastWork={tweaks.pastWork} />
           <Research />
           <Writing />
           <CV />
@@ -873,6 +879,14 @@ const Portfolio = (() => {
             { label: "Colophon block", value: "colophon" }]
             }
             onChange={(v) => setTweak('creditStyle', v)} />}
+              {TSel && <TSel label="Past workplaces" value={tweaks.pastWork}
+            options={[
+            { label: "Career timeline under hero", value: "timeline" },
+            { label: "\"Previously\" in hero strip", value: "previously" },
+            { label: "Era tags on project cards", value: "eratags" },
+            { label: "None — current role only", value: "none" }]
+            }
+            onChange={(v) => setTweak('pastWork', v)} />}
             </TS>
             <TS label="Type">
               {TSel && <TSel label="Theme style" value={tweaks.themeStyle}

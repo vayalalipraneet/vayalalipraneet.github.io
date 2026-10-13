@@ -241,7 +241,7 @@ button { font-family: inherit; }
 
 /* ─── Hero ─────────────────────────────────────────────────────────────── */
 .pf-hero {
-  padding: 40px 0 100px;
+  padding: 24px 0 72px;
   border-bottom: 1px solid var(--pf-line);
   position: relative;
 }
@@ -251,7 +251,7 @@ button { font-family: inherit; }
   width: 100vw;
   top: -110px;
   bottom: 0;
-  opacity: 0.18;
+  opacity: 0.15;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
@@ -1156,3 +1156,14 @@ body.theme-industrial .pf-cap-kind-photo{background:var(--pf-ink)}
 .pf-colophon{display:flex;flex-direction:column;gap:4px;font-family:var(--pf-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--pf-muted)}
 .pf-colophon-h{color:var(--pf-ink-3);font-weight:600}
 .pf-hero{position:relative}
+.pf-timeline{display:flex;align-items:flex-start;gap:0;margin-top:44px;position:relative}
+.pf-timeline::before{content:'';position:absolute;left:6px;right:33%;top:5px;height:1px;background:var(--pf-line-strong)}
+.pf-timeline-node{flex:1;display:flex;flex-direction:column;gap:6px;position:relative}
+.pf-timeline-dot{width:11px;height:11px;border-radius:50%;background:var(--pf-paper);border:1.5px solid var(--pf-ink-3)}
+.pf-timeline-node.is-now .pf-timeline-dot{background:var(--pf-ink);border-color:var(--pf-ink)}
+.pf-timeline-t{font-family:var(--pf-mono);font-size:13px;letter-spacing:0.14em;color:var(--pf-muted);margin-top:4px}
+.pf-timeline-n{font-family:var(--pf-mono);font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--pf-ink-2);font-weight:500}
+.pf-timeline-node.is-now .pf-timeline-n{color:var(--pf-ink);font-weight:600}
+.pf-fp-era{margin-left:8px}
+body.theme-industrial .pf-fp-era{background:transparent;color:var(--pf-muted);border:1px dashed var(--pf-line-strong)}
+@media (max-width:720px){.pf-timeline{flex-direction:column;gap:14px}.pf-timeline::before{display:none}.pf-timeline-node{flex-direction:row;align-items:center;gap:12px}.pf-timeline-t{margin-top:0;min-width:64px}}
