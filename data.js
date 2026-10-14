@@ -3,7 +3,7 @@ window.PORTFOLIO_DATA = {
   name: "Praneet Vayalali",
   role: "Flight Simulation Engineer",
   company: "Volocopter GmbH",
-  location: "Karlsruhe, Baden-Württemberg, Germany",
+  location: "Greater Munich Metropolitan Area, Germany",
   email: "vayalalipraneet@gmail.com",
   phone: "+49 178 228 0619",
   linkedin: "https://www.linkedin.com/in/praneetvayalali/",
