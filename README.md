@@ -4,13 +4,25 @@ Personal portfolio site, deployed at <https://vayalalipraneet.github.io>.
 
 ## Files
 
-- `index.html` — entry point
-- `portfolio-min.jsx` — React app (transpiled in-browser via Babel)
-- `tweaks-panel.jsx` — design-tweaks panel (drag-handle UI for live customization)
+- `index.html` — entry point (meta/Open Graph tags, static fallback content, script loading)
+- `portfolio-min.jsx` — React app source (edit this)
+- `portfolio.js` — compiled, minified output of `portfolio-min.jsx` (loaded by the page; do not edit by hand)
 - `styles-min.css` — design system + section styles
 - `data.js` — biography, experience, publications, awards, skills (single source of truth)
 - `images/` — photos and placeholders referenced by the page
-- `praneet_vayalali_resume.pdf` — downloaded by the "Download CV" button
+- `images/og-card.jpg` — 1200×630 social preview image (Open Graph / Twitter card)
+- `favicon.svg` — site icon
+- `robots.txt`, `sitemap.xml` — crawler hints
+
+## Build
+
+The page loads the precompiled `portfolio.js`, not the JSX. After editing `portfolio-min.jsx`, rebuild (requires Node.js):
+
+```bash
+npx esbuild portfolio-min.jsx --loader:.jsx=jsx --minify --outfile=portfolio.js
+```
+
+Commit both `portfolio-min.jsx` and `portfolio.js`.
 
 ## Local preview
 
