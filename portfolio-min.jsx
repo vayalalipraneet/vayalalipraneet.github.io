@@ -233,7 +233,7 @@ const Portfolio = (() => {
 
   function Hero({ lineKey = 'fly', bgKey = 'shadow', creditStyle = 'footer', pastWork = 'none' }) {
     const line = HERO_LINES[lineKey] || HERO_LINES.fly;
-    const bgSrc = bgKey === 'closeup' ? 'images/volocity-closeup.jpg' : bgKey === 'vertiport' ? 'images/volocity-vertiport.jpg' : 'images/volocity-shadow.jpg';
+    const bgSrc = bgKey === 'closeup' ? 'images/volocity-closeup.webp' : bgKey === 'vertiport' ? 'images/volocity-vertiport.webp' : 'images/volocity-shadow.webp';
     return (
       <section id="top" className="pf-hero">
         <div className={'pf-hero-bg' + (bgKey !== 'shadow' ? ' pf-hero-bg--closeup' : '')} aria-hidden="true"><img src={bgSrc} alt=""/></div>
@@ -302,7 +302,7 @@ const Portfolio = (() => {
       window.addEventListener('scroll', onScroll, { passive: true });
       return () => { window.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf); };
     }, []);
-    return <div className="pf-rotor-bg" aria-hidden="true"><img src="images/rotor-isolated-hd.png" ref={ref} alt=""/>{creditStyle === 'onimage' && <span className="pf-img-credit pf-img-credit-rotor">Render: Henry Chervenka</span>}</div>;
+    return <div className="pf-rotor-bg" aria-hidden="true"><img src="images/rotor-isolated-hd.webp" ref={ref} alt=""/>{creditStyle === 'onimage' && <span className="pf-img-credit pf-img-credit-rotor">Render: Henry Chervenka</span>}</div>;
   }
 
   function SectionHead({ kicker, title, accent, aside }) {
@@ -340,7 +340,7 @@ const Portfolio = (() => {
     },
     {
       kind: 'photo',
-      image: 'images/uh60b.jpg',
+      image: 'images/uh60b.webp',
       label: 'Rotorcraft research'
     },
     {
@@ -370,7 +370,7 @@ const Portfolio = (() => {
     },
     {
       kind: 'photo',
-      image: 'images/praneet-simulator.png',
+      image: 'images/praneet-simulator.webp',
       label: 'At the simulator'
     },
     {
@@ -431,8 +431,8 @@ const Portfolio = (() => {
       'Engineering simulators across fixed-base dome and motion-based mixed-reality platforms — flight dynamics models, SIL/HIL integration of avionics, V&V against bench and flight test data, and the development process under EASA MOC-2 SC-VTOL (MOC4 VTOL.2500(b)).',
       'Planning and coordination of simulator development to support aircraft design and certification. Predictive handling-qualities, aeroelastic and aeroservoelastic stability analysis for notch-filter design and safety-of-flight evidence.'],
 
-      image: 'images/VoloCity_Aircraft_Flying_in_Bruchsal.jpg',
-      images: ['images/VoloCity_Aircraft_Flying_in_Bruchsal.jpg', 'images/xpro.png'],
+      image: 'images/VoloCity_Aircraft_Flying_in_Bruchsal.webp',
+      images: ['images/VoloCity_Aircraft_Flying_in_Bruchsal.webp', 'images/xpro.webp'],
       cta: { label: 'Learn more about Volocopter', href: 'https://www.volocopter.com' }
     },
     {
@@ -452,7 +452,7 @@ const Portfolio = (() => {
       'Developed XR ground control station software for precision flight-test point execution within a 4-person team, progressing from a 1-month prototype to a refined implementation.',
       'The station was demonstrated as part of the public VoloCity flight-test campaign — see the clip on LinkedIn.'],
 
-      image: 'images/xr-ground-control-station.png',
+      image: 'images/xr-ground-control-station.webp',
       video: 'https://www.linkedin.com/posts/volocopter_evtol-advancedairmobility-volocopter-activity-7435664822572068864-jeFx',
       cta: { label: 'Watch on LinkedIn', href: 'https://www.linkedin.com/posts/volocopter_evtol-advancedairmobility-volocopter-activity-7435664822572068864-jeFx' }
     },
@@ -475,8 +475,8 @@ const Portfolio = (() => {
       'A small carbon-frame quadcopter I\'m building as a personal flight-control test bench — a Pixhawk autopilot paired with a Raspberry Pi companion computer for onboard compute.',
       'The platform is a sandbox to implement and explore custom flight control laws, trajectory planning, and autonomous flight in GPS-denied environments.'],
 
-      image: 'images/quad-testbench-1.jpg',
-      images: ['images/quad-testbench-1.jpg', 'images/quad-testbench-3.jpg'],
+      image: 'images/quad-testbench-1.webp',
+      images: ['images/quad-testbench-1.webp', 'images/quad-testbench-3.webp'],
       cta: null
     },
     {
@@ -496,7 +496,7 @@ const Portfolio = (() => {
       'PhD dissertation at Rensselaer (Prof. Farhan Gandhi) on adaptive and robust fly-by-wire flight control strategies that tolerate degradation of control effectors on VTOL aircraft with redundancy.',
       'Nonlinear flight simulation and ADS-33E handling-qualities analysis on UH-60 Black Hawk and a derivative compound helicopter — published in JAHS and CEAS Aero. Journal.'],
 
-      image: 'images/compoundheli.jpg',
+      image: 'images/compoundheli.webp',
       cta: { label: 'Read on Google Scholar', href: D.scholar }
     },
     {
@@ -515,7 +515,7 @@ const Portfolio = (() => {
       'Proposed a synchropter VTOL concept capable of search-and-rescue missions at the summit of Mt. Everest — where only one helicopter has ever landed.',
       'Developed a 6-DOF flight dynamics model and analyzed autonomous dynamics under degraded visual environment, freezing temperatures and thin air. Third place, graduate category.'],
 
-      image: 'images/synchropter-rescue.png',
+      image: 'images/synchropter-rescue.webp',
       imageFit: 'contain',
       cta: null
     }];
@@ -711,7 +711,7 @@ const Portfolio = (() => {
         <SectionHead kicker="Contact" title="Build something that" accent="matters" />
         <div className="pf-contact">
           <Reveal className="pf-contact-portrait">
-            <img src="images/praneet-headshot.jpeg" alt="Praneet Vayalali" />
+            <img src="images/praneet-headshot.webp" alt="Praneet Vayalali" />
             <div className="pf-contact-portrait-cap">Munich · 2026</div>
           </Reveal>
           <Reveal delay={80} className="pf-channels">
