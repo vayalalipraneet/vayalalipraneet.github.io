@@ -8,7 +8,6 @@ window.PORTFOLIO_DATA = {
   phone: "+49 178 228 0619",
   linkedin: "https://www.linkedin.com/in/praneetvayalali/",
   scholar: "https://scholar.google.com/citations?user=oqfmzbAAAAAJ",
-  cv: "./praneet_vayalali_resume.pdf",
   taglines: {
     long: "Designing the flight dynamics, controls, and simulators that take next-generation VTOL aircraft to certification.",
     short: "Flight physics for next-generation VTOL.",

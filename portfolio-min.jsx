@@ -5,62 +5,42 @@ const Portfolio = (() => {
   const D = window.PORTFOLIO_DATA;
   const { useEffect, useState, useRef } = React;
 
-  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-    "accent": "#71716a",
-    "navStyle": "dark",
-    "heroLine": "fly",
-    "displayFont": "sfPro",
-    "palette": "concrete",
-    "heroBg": "shadow",
-    "themeStyle": "industrial",
-    "rotorSize": "huge",
-    "creditStyle": "tooltip",
-    "pastWork": "timeline"
-  } /*EDITMODE-END*/;
-
-  const FONT_OPTIONS = {
-    bricolage: { stack: "'Bricolage Grotesque', 'Inter Tight', system-ui, sans-serif", weight: '700' },
-    spaceGrotesk: { stack: "'Space Grotesk', system-ui, sans-serif", weight: '700' },
-    archivo: { stack: "'Archivo', system-ui, sans-serif", weight: '800' },
-    instrumentSerif: { stack: "'Instrument Serif', Georgia, serif", weight: '400' },
-    sfPro: { stack: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif", weight: '700' }
+  // Fixed design tokens (formerly adjustable via a design-time tweaks panel)
+  const THEME = {
+    accent: '#71716a',
+    font: { stack: "'Archivo', system-ui, sans-serif", weight: '800' },
+    palette: { paper: '#f5f5f3', paper2: '#e6e6e1', ink: '#111111', ink2: '#26261f', ink3: '#44443f', muted: '#71716a', line: 'rgba(17,17,17,0.10)', lineStrong: 'rgba(17,17,17,0.22)', pill: '#111111', pillFg: '#e9e9e6' },
+    rotorWidth: 2100
   };
 
-  const PALETTES = {
-    cream: { paper: '#f4f1e8', paper2: '#ebe6d8', ink: '#14110d', ink2: '#2c2823', ink3: '#4d4740', muted: '#8a857a', line: 'rgba(20,17,13,0.10)', lineStrong: 'rgba(20,17,13,0.20)', pill: '#14110d', pillFg: '#f4f1e8' },
-    porcelain: { paper: '#f6f7f5', paper2: '#e9ece8', ink: '#101418', ink2: '#232a30', ink3: '#454e56', muted: '#7f8890', line: 'rgba(16,20,24,0.10)', lineStrong: 'rgba(16,20,24,0.20)', pill: '#101418', pillFg: '#f6f7f5' },
-    bone: { paper: '#efeae2', paper2: '#e2dacd', ink: '#1c1610', ink2: '#33291f', ink3: '#54483a', muted: '#8f8474', line: 'rgba(28,22,16,0.11)', lineStrong: 'rgba(28,22,16,0.22)', pill: '#1c1610', pillFg: '#efeae2' },
-    ice: { paper: '#eef2f6', paper2: '#dfe6ee', ink: '#0d1b2a', ink2: '#1f2f40', ink3: '#3e5065', muted: '#77879a', line: 'rgba(13,27,42,0.10)', lineStrong: 'rgba(13,27,42,0.20)', pill: '#0d1b2a', pillFg: '#eef2f6' },
-    sage: { paper: '#eff1ea', paper2: '#e1e5d8', ink: '#161a12', ink2: '#2a3024', ink3: '#4a5240', muted: '#828a76', line: 'rgba(22,26,18,0.10)', lineStrong: 'rgba(22,26,18,0.20)', pill: '#1c2418', pillFg: '#eff1ea' },
-    blush: { paper: '#f6efec', paper2: '#ecdfd9', ink: '#1e1412', ink2: '#362520', ink3: '#584439', muted: '#95817a', line: 'rgba(30,20,18,0.10)', lineStrong: 'rgba(30,20,18,0.20)', pill: '#1e1412', pillFg: '#f6efec' },
-    graphite: { paper: '#ececec', paper2: '#dedede', ink: '#111111', ink2: '#262626', ink3: '#484848', muted: '#828282', line: 'rgba(17,17,17,0.11)', lineStrong: 'rgba(17,17,17,0.22)', pill: '#111111', pillFg: '#ececec' },
-    midnight: { paper: '#12151c', paper2: '#1b202b', ink: '#eef0f4', ink2: '#d4d8e0', ink3: '#a8aeba', muted: '#6d7482', line: 'rgba(238,240,244,0.10)', lineStrong: 'rgba(238,240,244,0.22)', pill: '#eef0f4', pillFg: '#12151c' },
-    terra: { paper: '#f0e4d3', paper2: '#e4d2b8', ink: '#241708', ink2: '#3d2a14', ink3: '#5f4a2e', muted: '#967f60', line: 'rgba(36,23,8,0.12)', lineStrong: 'rgba(36,23,8,0.24)', pill: '#241708', pillFg: '#f0e4d3', accent: '#b4541e' },
-    blueprint: { paper: '#0f2440', paper2: '#173156', ink: '#e8eef7', ink2: '#c9d6e8', ink3: '#9db2cc', muted: '#5f7a9c', line: 'rgba(232,238,247,0.12)', lineStrong: 'rgba(232,238,247,0.24)', pill: '#e8eef7', pillFg: '#0f2440', accent: '#4fa8e8' },
-    ember: { paper: '#181210', paper2: '#241a16', ink: '#f2e8e0', ink2: '#ddccc0', ink3: '#b39e8f', muted: '#7a6a5e', line: 'rgba(242,232,224,0.10)', lineStrong: 'rgba(242,232,224,0.22)', pill: '#f2e8e0', pillFg: '#181210', accent: '#e8632c' },
-    mist: { paper: '#f0f1f4', paper2: '#e3e5ec', ink: '#2a2f3a', ink2: '#3d4351', ink3: '#5c6373', muted: '#9aa0ae', line: 'rgba(42,47,58,0.09)', lineStrong: 'rgba(42,47,58,0.18)', pill: '#2a2f3a', pillFg: '#f0f1f4', accent: '#7a8bd4' },
-    concrete: { paper: '#f5f5f3', paper2: '#e6e6e1', ink: '#111111', ink2: '#26261f', ink3: '#44443f', muted: '#71716a', line: 'rgba(17,17,17,0.10)', lineStrong: 'rgba(17,17,17,0.22)', pill: '#111111', pillFg: '#e9e9e6', accent: '#71716a' },
-    signal: { paper: '#fafafa', paper2: '#ededed', ink: '#0a0a0a', ink2: '#1f1f1f', ink3: '#3d3d3d', muted: '#7d7d7d', line: 'rgba(10,10,10,0.12)', lineStrong: 'rgba(10,10,10,0.26)', pill: '#0a0a0a', pillFg: '#fafafa', accent: '#e63311' }
+  // Intrinsic image sizes (used for width/height attributes to reserve aspect ratio)
+  const IMG_DIMS = {
+    'images/VoloCity_Aircraft_Flying_in_Bruchsal.webp': [1920, 1080],
+    'images/compoundheli.webp': [862, 459],
+    'images/praneet-headshot.webp': [600, 800],
+    'images/praneet-simulator.webp': [1620, 1438],
+    'images/quad-testbench-1.webp': [1080, 1920],
+    'images/quad-testbench-3.webp': [1920, 1080],
+    'images/rotor-isolated-hd.webp': [1435, 1391],
+    'images/synchropter-rescue.webp': [1920, 986],
+    'images/uh60b.webp': [1920, 1115],
+    'images/volocity-closeup.webp': [1920, 1440],
+    'images/volocity-shadow.webp': [1920, 1833],
+    'images/volocity-vertiport.webp': [1920, 1440],
+    'images/xpro.webp': [1920, 1280],
+    'images/xr-ground-control-station.webp': [1920, 1115]
+  };
+  const dims = (src) => {
+    const d = IMG_DIMS[src];
+    return d ? { width: d[0], height: d[1] } : {};
   };
 
-  // Alternate opening lines — pick via Tweaks
-  const HERO_LINES = {
-    fly: {
-      head: <>Designing how new aircraft <span className="accent">fly</span></>,
-      lede: <>I'm an aerospace engineer with a deep passion for <span className="accent-soft" style={{ color: "#44443F" }}>aviation</span> — building the <span className="accent-soft" style={{ color: "#000000" }}>flight dynamics models</span>, <span className="accent-soft" style={{ color: "#000000" }}>control laws</span> and <span className="accent-soft" style={{ color: "#000000" }}>engineering simulators</span> that take VTOL aircraft from clean-sheet design to <span className="accent-soft" style={{ color: "#44443F" }}>certified flight</span>. A decade across rotorcraft research, real-time simulation and flight test.</>
-    },
-    flightworthy: {
-      head: <>Making new aircraft <span className="accent">flightworthy</span></>,
-      lede: <>Flight physics engineer at <span className="accent-soft">Volocopter</span>, working on the <span className="accent-soft">VoloCity</span> and <span className="accent-soft">XPro</span> eVTOL programmes. I model how aircraft fly, design the laws that keep them stable, and build the simulators that prove it — through certification under EASA SC-VTOL.</>
-    },
-    earnWings: {
-      head: <>Helping the next generation of aircraft <span className="accent">earn their wings</span></>,
-      lede: <>Aviation has been the thing since I was a kid. Today I'm a flight physics engineer building the <span className="accent-soft">dynamics models</span>, <span className="accent-soft">control laws</span> and <span className="accent-soft">simulators</span> behind two electric VTOL programmes — taking aircraft from a clean sheet of paper to the moment they're cleared to fly.</>
-    },
-    physics: {
-      head: <>Flight physics for the aircraft of <span className="accent">tomorrow</span></>,
-      lede: <>I'm a flight simulation engineer at <span className="accent-soft">Volocopter</span>. My work sits where aerodynamics meets the control loop — flight dynamics modeling, control law design and engineering simulators that take <span className="accent-soft">VTOL aircraft</span> from prototype to <span className="accent-soft">certification</span>. A decade across rotorcraft research, real-time simulation and flight test.</>
-    }
+  const prefersReducedMotion = () =>
+  !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  const HERO_LINE = {
+    head: <>Designing how new aircraft <span className="accent">fly</span></>,
+    lede: <>I'm an aerospace engineer with a deep passion for <span className="accent-soft" style={{ color: "#44443F" }}>aviation</span> — building the <span className="accent-soft" style={{ color: "#000000" }}>flight dynamics models</span>, <span className="accent-soft" style={{ color: "#000000" }}>control laws</span> and <span className="accent-soft" style={{ color: "#000000" }}>engineering simulators</span> that take VTOL aircraft from clean-sheet design to <span className="accent-soft" style={{ color: "#44443F" }}>certified flight</span>. A decade across rotorcraft research, real-time simulation and flight test.</>
   };
 
   const SECTIONS = [
@@ -118,6 +98,7 @@ const Portfolio = (() => {
     const [idx, setIdx] = useState(0);
     useEffect(() => {
       if (!images || images.length < 2) return;
+      if (prefersReducedMotion()) return;
       const id = setInterval(() => {
         setIdx((i) => (i + 1) % images.length);
       }, interval);
@@ -129,7 +110,10 @@ const Portfolio = (() => {
         <img
           key={src}
           src={src}
-          alt={i === idx ? alt : ''}
+          {...dims(src)}
+          loading="lazy"
+          decoding="async"
+          alt={i === idx ? `${alt} (image ${i + 1} of ${images.length})` : ''}
           className={`pf-fp-slide ${i === idx ? 'is-on' : ''}`}
           aria-hidden={i !== idx} />
 
@@ -140,7 +124,8 @@ const Portfolio = (() => {
             key={i}
             type="button"
             className={`pf-fp-slide-dot ${i === idx ? 'is-on' : ''}`}
-            aria-label={`Show image ${i + 1}`}
+            aria-label={`Show image ${i + 1} of ${images.length}`}
+            aria-pressed={i === idx}
             onClick={() => setIdx(i)} />
 
           )}
@@ -152,37 +137,37 @@ const Portfolio = (() => {
   // Icons (stroke, line, minimalist — match the reference)
   const Icon = {
     phone: () =>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7a2 2 0 0 1 1.72 2.03Z" />
       </svg>,
 
     mail: () =>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="4" width="20" height="16" rx="2" />
         <path d="m22 7-10 6L2 7" />
       </svg>,
 
     linkedin: () =>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z" />
         <rect x="2" y="9" width="4" height="12" />
         <circle cx="4" cy="4" r="2" />
       </svg>,
 
     map: () =>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
         <circle cx="12" cy="10" r="3" />
       </svg>,
 
     scholar: () =>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
         <path d="M22 9 12 4 2 9l10 5 10-5Z" />
         <path d="M6 11v5a6 6 0 0 0 12 0v-5" />
       </svg>,
 
     download: () =>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" style={{ width: "40px", height: "40px" }}>
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" style={{ width: "40px", height: "40px" }}>
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
         <path d="M7 10l5 5 5-5" />
         <path d="M12 15V3" />
@@ -199,17 +184,17 @@ const Portfolio = (() => {
       const el = document.getElementById(id);
       if (el) {
         const y = el.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: y, behavior: 'smooth' });
+        window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       }
     };
     return (
-      <nav className={`pf-navbar ${menuOpen ? 'is-open' : ''}`}>
-        <div className="pf-navbar-menu">
+      <nav className={`pf-navbar ${menuOpen ? 'is-open' : ''}`} aria-label="Main">
+        <div className="pf-navbar-menu" id="pf-navbar-menu">
           {SECTIONS.map(([id, name]) =>
           <a key={id} href={`#${id}`} onClick={click(id)}
           className={`pf-navbar-menu-link ${active === id ? 'is-active' : ''}`}>{name}</a>
           )}
-          <a href="#contact" onClick={click('contact')} className="pf-navbar-menu-link pf-navbar-menu-cta">Let's Talk</a>
+          <a href="#contact" onClick={click('contact')} className="pf-navbar-menu-link pf-navbar-menu-cta">Contact</a>
         </div>
         <div className="pf-navbar-bar" style={{ justifyContent: "center", alignItems: "center" }}>
           <a href="#top" onClick={click('top')} className="pf-navbar-brand">
@@ -221,8 +206,10 @@ const Portfolio = (() => {
             className={`pf-navbar-link ${active === id ? 'is-active' : ''}`}>{name}</a>
             )}
           </div>
-          <a href="#contact" onClick={click('contact')} className={`pf-navbar-cta ${active === 'contact' ? 'is-active' : ''}`}>Let's Talk</a>
-          <button type="button" className="pf-navbar-burger" aria-label="Menu"
+          <a href="#contact" onClick={click('contact')} className={`pf-navbar-cta ${active === 'contact' ? 'is-active' : ''}`}>Contact</a>
+          <button type="button" className="pf-navbar-burger"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-controls="pf-navbar-menu"
           aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
             <span></span><span></span><span></span>
           </button>
@@ -231,13 +218,12 @@ const Portfolio = (() => {
 
   }
 
-  function Hero({ lineKey = 'fly', bgKey = 'shadow', creditStyle = 'footer', pastWork = 'none' }) {
-    const line = HERO_LINES[lineKey] || HERO_LINES.fly;
-    const bgSrc = bgKey === 'closeup' ? 'images/volocity-closeup.webp' : bgKey === 'vertiport' ? 'images/volocity-vertiport.webp' : 'images/volocity-shadow.webp';
+  function Hero() {
+    const line = HERO_LINE;
+    const bgSrc = 'images/volocity-shadow.webp';
     return (
       <section id="top" className="pf-hero">
-        <div className={'pf-hero-bg' + (bgKey !== 'shadow' ? ' pf-hero-bg--closeup' : '')} aria-hidden="true"><img src={bgSrc} alt=""/></div>
-        {creditStyle === 'onimage' && <span className="pf-img-credit pf-img-credit-hero">Image © Volocopter GmbH</span>}
+        <div className="pf-hero-bg" aria-hidden="true"><img src={bgSrc} {...dims(bgSrc)} alt=""/></div>
         <Reveal>
           <div className="pf-kicker"><span style={{ fontSize: "15px" }}>SR. GUIDANCE, NAVIGATION & CONTROL ENGINEER</span></div>
         </Reveal>
@@ -267,32 +253,29 @@ const Portfolio = (() => {
             <span className="pf-hero-strip-k">Education</span>
             <span className="pf-hero-strip-v">PhD · RPI · 2021</span>
           </div>
-          {pastWork === 'previously' &&
-          <div className="pf-hero-strip-item">
-            <span className="pf-hero-strip-k">Previously</span>
-            <span className="pf-hero-strip-v">Volocopter · 2021–26</span>
-          </div>}
         </Reveal>
-        {pastWork === 'timeline' &&
         <Reveal delay={260} className="pf-timeline">
           <div className="pf-timeline-node"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2016–21</span><span className="pf-timeline-n">PHD · RENSSELAER POLYTECHNIC INSTITUTE<span style={{ letterSpacing: "0.96px" }}> · NY</span></span></div>
           <div className="pf-timeline-node"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2021–26</span><span className="pf-timeline-n">VOLOCOPTER TECHNOLOGIES · FLIGHT SCIENCE<span style={{ letterSpacing: "0.96px" }}> · DE</span></span></div>
           <div className="pf-timeline-node is-now"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2026–</span><span className="pf-timeline-n">ARCHER AVIATION · GNC<span style={{ color: "#26261f", fontWeight: 500, letterSpacing: "0.96px" }}> · DE</span></span></div>
-        </Reveal>}
+        </Reveal>
 
 
       </section>);
 
   }
 
-  function RotorBg({ creditStyle = 'footer' }) {
+  function RotorBg() {
     const ref = useRef(null);
     useEffect(() => {
       let raf = 0;
+      const reduce = prefersReducedMotion();
       const update = () => {
         raf = 0; const el = ref.current; if (!el) return;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        el.style.transform = 'rotate(' + (-(window.scrollY / Math.max(1, max)) * 360) + 'deg)';
+        if (!reduce) {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          el.style.transform = 'rotate(' + (-(window.scrollY / Math.max(1, max)) * 360) + 'deg)';
+        }
         const wrap = el.parentElement;
         const show = window.scrollY > window.innerHeight * 0.5;
         wrap.style.opacity = show ? '' : '0';
@@ -302,7 +285,7 @@ const Portfolio = (() => {
       window.addEventListener('scroll', onScroll, { passive: true });
       return () => { window.removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf); };
     }, []);
-    return <div className="pf-rotor-bg" aria-hidden="true"><img src="images/rotor-isolated-hd.webp" ref={ref} alt=""/>{creditStyle === 'onimage' && <span className="pf-img-credit pf-img-credit-rotor">Render: Henry Chervenka</span>}</div>;
+    return <div className="pf-rotor-bg" aria-hidden="true"><img src="images/rotor-isolated-hd.webp" {...dims('images/rotor-isolated-hd.webp')} loading="lazy" decoding="async" ref={ref} alt=""/></div>;
   }
 
   function SectionHead({ kicker, title, accent, aside }) {
@@ -325,12 +308,12 @@ const Portfolio = (() => {
 
   }
 
-  function Capabilities({ creditStyle = 'footer' }) {
+  function Capabilities() {
     const cards = [
     {
       kind: 'icon',
       icon:
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M28 8 L48 28 L28 48 L8 28 Z" />
             <path d="M28 18 L38 28 L28 38 L18 28 Z" />
           </svg>,
@@ -341,12 +324,13 @@ const Portfolio = (() => {
     {
       kind: 'photo',
       image: 'images/uh60b.webp',
+      alt: 'UH-60 Black Hawk helicopter',
       label: 'Rotorcraft research'
     },
     {
       kind: 'icon',
       icon:
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="28" cy="28" r="20" />
             <path d="M8 28 Q 28 8 48 28" />
             <path d="M8 28 Q 28 48 48 28" />
@@ -359,7 +343,7 @@ const Portfolio = (() => {
     {
       kind: 'icon',
       icon:
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <rect x="8" y="14" width="40" height="28" rx="3" />
             <path d="M16 22 H40 M16 28 H32 M16 34 H28" />
             <circle cx="44" cy="36" r="6" fill="currentColor" />
@@ -371,12 +355,13 @@ const Portfolio = (() => {
     {
       kind: 'photo',
       image: 'images/praneet-simulator.webp',
+      alt: 'Praneet Vayalali at an engineering flight simulator',
       label: 'At the simulator'
     },
     {
       kind: 'icon',
       icon:
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M14 44 L14 22 L28 12 L42 22 L42 44" />
             <path d="M22 44 V32 H34 V44" />
             <circle cx="28" cy="24" r="2" fill="currentColor" />
@@ -388,7 +373,7 @@ const Portfolio = (() => {
 
     return (
       <section id="practice" className="pf-section pf-cap-section">
-        <RotorBg creditStyle={creditStyle} />
+        <RotorBg />
         <SectionHead kicker="What I do" title="Flight dynamics, control" accent="& simulation" />
         <div className="pf-cap-grid">
           {cards.map((c, i) =>
@@ -401,7 +386,7 @@ const Portfolio = (() => {
                 </> :
 
             <>
-                  <img src={c.image} alt="" />
+                  <img src={c.image} {...dims(c.image)} loading="lazy" decoding="async" alt={c.alt} />
                   <span className="pf-cap-label">{c.label}</span>
                 </>
             }
@@ -412,14 +397,13 @@ const Portfolio = (() => {
 
   }
 
-  function Work({ pastWork = 'none' }) {
+  function Work() {
     const projects = [
     {
-      era: 'VOLOCOPTER · 2021–26',
       tag: 'LIVE · VOLOCITY',
       tagColor: 'green',
       icon:
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M28 8 L44 22 L28 36 L12 22 Z" />
             <path d="M28 36 V48" />
             <path d="M20 48 H36" />
@@ -433,14 +417,14 @@ const Portfolio = (() => {
 
       image: 'images/VoloCity_Aircraft_Flying_in_Bruchsal.webp',
       images: ['images/VoloCity_Aircraft_Flying_in_Bruchsal.webp', 'images/xpro.webp'],
+      imageAlt: 'Volocopter VoloCity and XPro eVTOL aircraft',
       cta: { label: 'Learn more about Volocopter', href: 'https://www.volocopter.com' }
     },
     {
-      era: 'VOLOCOPTER · 2021–26',
       tag: 'VIDEO · VOLOCOPTER',
       tagColor: 'accent',
       icon:
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <rect x="8" y="14" width="32" height="28" rx="3" />
             <path d="M40 22 L48 16 L48 40 L40 34 Z" fill="currentColor" />
             <circle cx="18" cy="22" r="2" fill="currentColor" />
@@ -460,7 +444,7 @@ const Portfolio = (() => {
       tag: 'PERSONAL · IN PROGRESS',
       tagColor: 'green',
       icon:
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="16" cy="16" r="6" />
             <circle cx="40" cy="16" r="6" />
             <circle cx="16" cy="40" r="6" />
@@ -477,14 +461,14 @@ const Portfolio = (() => {
 
       image: 'images/quad-testbench-1.webp',
       images: ['images/quad-testbench-1.webp', 'images/quad-testbench-3.webp'],
+      imageAlt: 'Carbon-frame quadcopter flight-control test bench',
       cta: null
     },
     {
-      era: 'RPI · 2016–21',
       tag: 'PhD · RPI',
       tagColor: 'dark',
       icon:
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="28" cy="28" r="18" />
             <path d="M10 28 L46 28 M28 10 L28 46" />
             <circle cx="28" cy="28" r="6" fill="currentColor" />
@@ -497,14 +481,14 @@ const Portfolio = (() => {
       'Nonlinear flight simulation and ADS-33E handling-qualities analysis on UH-60 Black Hawk and a derivative compound helicopter — published in JAHS and CEAS Aero. Journal.'],
 
       image: 'images/compoundheli.webp',
+      imageAlt: 'Compound helicopter derived from the UH-60 Black Hawk',
       cta: { label: 'Read on Google Scholar', href: D.scholar }
     },
     {
-      era: 'RPI · 2016–21',
       tag: '3rd Place · VFS 36',
       tagColor: 'accent',
       icon:
-      <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M8 44 L20 24 L28 32 L40 16 L48 44 Z" />
             <circle cx="40" cy="14" r="3" />
           </svg>,
@@ -516,6 +500,7 @@ const Portfolio = (() => {
       'Developed a 6-DOF flight dynamics model and analyzed autonomous dynamics under degraded visual environment, freezing temperatures and thin air. Third place, graduate category.'],
 
       image: 'images/synchropter-rescue.webp',
+      imageAlt: 'Synchropter mountain-rescue VTOL concept design',
       imageFit: 'contain',
       cta: null
     }];
@@ -531,25 +516,24 @@ const Portfolio = (() => {
               </div>
               <div className="pf-fp-body">
                 <span className={`pf-fp-tag pf-fp-tag-${p.tagColor}`}>{p.tag}</span>
-                {pastWork === 'eratags' && p.era && <span className="pf-fp-tag pf-fp-era">{p.era}</span>}
                 <h3>{p.title}</h3>
                 <div className="pf-fp-sub" style={{ fontSize: "20px" }}>{p.sub}</div>
                 {p.body.map((b, j) => <p key={j} style={{ fontSize: "20px" }}>{b}</p>)}
                 {p.cta &&
               <a className="pf-fp-cta" href={p.cta.href}>
-                    {p.cta.label} <span aria-hidden="true">→</span>
+                    {p.cta.label}
                   </a>
               }
               </div>
               <div className={`pf-fp-fig${p.imageFit === 'contain' ? ' pf-fp-fig-contain' : ''}`}>
                 {p.video ?
               <a href={p.video} target="_blank" rel="noopener" className="pf-fp-fig-link" aria-label={`Watch ${p.title} on LinkedIn`}>
-                    <img src={p.image} alt="" />
+                    <img src={p.image} {...dims(p.image)} loading="lazy" decoding="async" alt="" />
                   </a> :
               p.images && p.images.length > 1 ?
-              <Slideshow images={p.images} alt={p.title} /> :
+              <Slideshow images={p.images} alt={p.imageAlt || p.title} /> :
 
-              <img src={p.image} alt="" />
+              <img src={p.image} {...dims(p.image)} loading="lazy" decoding="async" alt={p.imageAlt || p.title} />
               }
               </div>
             </Reveal>
@@ -701,17 +685,17 @@ const Portfolio = (() => {
 
   }
 
-  function Contact({ creditStyle = 'footer' }) {
+  function Contact() {
     const back = (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     };
     return (
       <section id="contact" className="pf-section">
         <SectionHead kicker="Contact" title="Build something that" accent="matters" />
         <div className="pf-contact">
           <Reveal className="pf-contact-portrait">
-            <img src="images/praneet-headshot.webp" alt="Praneet Vayalali" />
+            <img src="images/praneet-headshot.webp" {...dims('images/praneet-headshot.webp')} loading="lazy" decoding="async" alt="Portrait of Praneet Vayalali" />
             <div className="pf-contact-portrait-cap">Munich · 2026</div>
           </Reveal>
           <Reveal delay={80} className="pf-channels">
@@ -754,15 +738,7 @@ const Portfolio = (() => {
           </button>
           <div className="pf-footer-meta">
             <span>© {new Date().getFullYear()} Praneet Vayalali</span>
-            {creditStyle === 'tooltip' && <span className="pf-footer-credit" title="Hero image: Volocopter GmbH · Rotor render: Henry Chervenka" style={{ cursor: "help" }}>Image credits</span>}
-            {creditStyle === 'footer' && <span className="pf-footer-credit">Hero image: Volocopter GmbH · Rotor render: Henry Chervenka</span>}
-            {creditStyle === 'links' && <span className="pf-footer-credit">Hero image: <a href="https://www.volocopter.com" target="_blank" rel="noopener noreferrer">Volocopter GmbH</a> · Rotor render: <a href="https://www.zbrushcentral.com" target="_blank" rel="noopener noreferrer">Henry Chervenka</a></span>}
-            {creditStyle === 'colophon' &&
-            <div className="pf-colophon">
-              <span className="pf-colophon-h">Credits</span>
-              <span>Hero photography — Volocopter GmbH</span>
-              <span>Rotor head render — Henry Chervenka</span>
-            </div>}
+            <span className="pf-footer-credit" title="Hero image: Volocopter GmbH · Rotor render: Henry Chervenka" style={{ cursor: "help" }}>Image credits</span>
             <a href={D.linkedin}>LinkedIn ↗</a>
             <a href={D.scholar}>Scholar ↗</a>
             <a href={`mailto:${D.email}`}>Email ↗</a>
@@ -799,15 +775,12 @@ const Portfolio = (() => {
   }
 
   return function App() {
-    const [tweaks, setTweak] = (window.useTweaks || ((d) => [d, () => {}]))(TWEAK_DEFAULTS);
-
     useEffect(() => {
       const r = document.documentElement.style;
-      r.setProperty('--pf-accent', tweaks.accent);
-      const f = FONT_OPTIONS[tweaks.displayFont] || FONT_OPTIONS.bricolage;
-      r.setProperty('--pf-display', f.stack);
-      r.setProperty('--pf-display-weight', f.weight);
-      const p = PALETTES[tweaks.palette] || PALETTES.cream;
+      r.setProperty('--pf-accent', THEME.accent);
+      r.setProperty('--pf-display', THEME.font.stack);
+      r.setProperty('--pf-display-weight', THEME.font.weight);
+      const p = THEME.palette;
       r.setProperty('--pf-paper', p.paper);
       r.setProperty('--pf-paper-2', p.paper2);
       r.setProperty('--pf-ink', p.ink);
@@ -818,118 +791,23 @@ const Portfolio = (() => {
       r.setProperty('--pf-line-strong', p.lineStrong);
       r.setProperty('--pf-pill', p.pill);
       r.setProperty('--pf-pill-fg', p.pillFg);
-      document.body.classList.toggle('theme-industrial', tweaks.themeStyle === 'industrial');
-      const rw = { small: 1100, medium: 1400, large: 1640, huge: 2100, massive: 2600 }[tweaks.rotorSize] || 1640;
-      r.setProperty('--pf-rotor-w', rw + 'px');
-    }, [tweaks]);
-
-    const TP = window.TweaksPanel;
-    const TS = window.TweakSection;
-    const TC = window.TweakColor;
-    const TT = window.TweakToggle;
-    const TSel = window.TweakSelect;
+      document.body.classList.toggle('theme-industrial', true);
+      r.setProperty('--pf-rotor-w', THEME.rotorWidth + 'px');
+    }, []);
 
     return (
       <>
         <Navbar />
         <div className="pf-page">
-          <Hero lineKey={tweaks.heroLine} bgKey={tweaks.heroBg} creditStyle={tweaks.creditStyle} pastWork={tweaks.pastWork} />
-          <Capabilities creditStyle={tweaks.creditStyle} />
+          <Hero />
+          <Capabilities />
           <Practice />
-          <Work pastWork={tweaks.pastWork} />
+          <Work />
           <Research />
           <Writing />
           <CV />
-          <Contact creditStyle={tweaks.creditStyle} />
+          <Contact />
         </div>
-
-        {TP &&
-        <TP title="Tweaks">
-            <TS label="Intro line">
-              {TSel && <TSel label="Opening" value={tweaks.heroLine}
-            options={[
-            { label: "Designing how new aircraft fly.", value: "fly" },
-            { label: "Making new aircraft flightworthy.", value: "flightworthy" },
-            { label: "Helping aircraft earn their wings.", value: "earnWings" },
-            { label: "Flight physics for tomorrow.", value: "physics" }]
-            }
-            onChange={(v) => setTweak('heroLine', v)} />}
-              {TSel && <TSel label="Background image" value={tweaks.heroBg}
-            options={[
-            { label: "VoloCity shadow on pavement", value: "shadow" },
-            { label: "VoloCity rotor closeup", value: "closeup" },
-            { label: "VoloCity at the vertiport", value: "vertiport" }]
-            }
-            onChange={(v) => setTweak('heroBg', v)} />}
-              {TSel && <TSel label="Rotor size" value={tweaks.rotorSize}
-            options={[
-            { label: "Small — 1100px", value: "small" },
-            { label: "Medium — 1400px", value: "medium" },
-            { label: "Large — 1640px", value: "large" },
-            { label: "Huge — 2100px (current)", value: "huge" },
-            { label: "Massive — 2600px", value: "massive" }]
-            }
-            onChange={(v) => setTweak('rotorSize', v)} />}
-              {TSel && <TSel label="Image credits" value={tweaks.creditStyle}
-            options={[
-            { label: "Tooltip — hover to reveal (current)", value: "tooltip" },
-            { label: "Footer line", value: "footer" },
-            { label: "Footer with links", value: "links" },
-            { label: "On-image captions", value: "onimage" },
-            { label: "Colophon block", value: "colophon" }]
-            }
-            onChange={(v) => setTweak('creditStyle', v)} />}
-              {TSel && <TSel label="Past workplaces" value={tweaks.pastWork}
-            options={[
-            { label: "Career timeline under hero", value: "timeline" },
-            { label: "\"Previously\" in hero strip", value: "previously" },
-            { label: "Era tags on project cards", value: "eratags" },
-            { label: "None — current role only", value: "none" }]
-            }
-            onChange={(v) => setTweak('pastWork', v)} />}
-            </TS>
-            <TS label="Type">
-              {TSel && <TSel label="Theme style" value={tweaks.themeStyle}
-            options={[
-            { label: "Industrial — Apple × concrete", value: "industrial" },
-            { label: "Classic — pill nav, rounded", value: "classic" }]
-            }
-            onChange={(v) => setTweak('themeStyle', v)} />}
-              {TSel && <TSel label="Display font" value={tweaks.displayFont}
-            options={[
-            { label: "SF Pro — Apple system", value: "sfPro" },
-            { label: "Bricolage Grotesque", value: "bricolage" },
-            { label: "Space Grotesk — technical", value: "spaceGrotesk" },
-            { label: "Archivo — bold poster", value: "archivo" },
-            { label: "Instrument Serif — editorial", value: "instrumentSerif" }]
-            }
-            onChange={(v) => setTweak('displayFont', v)} />}
-            </TS>
-            <TS label="Color">
-              {TSel && <TSel label="Paper & ink" value={tweaks.palette}
-            options={[
-            { label: "Cream — warm paper (current)", value: "cream" },
-            { label: "Porcelain — cool neutral", value: "porcelain" },
-            { label: "Bone — deeper warm tan", value: "bone" },
-            { label: "Ice — cool blue-gray", value: "ice" },
-            { label: "Sage — soft green-gray", value: "sage" },
-            { label: "Blush — warm rose tint", value: "blush" },
-            { label: "Graphite — pure neutral gray", value: "graphite" },
-            { label: "Midnight — dark mode", value: "midnight" },
-            { label: "Terra — earthy, sun-warmed", value: "terra" },
-            { label: "Blueprint — deep navy, technical", value: "blueprint" },
-            { label: "Ember — dark, warm glow", value: "ember" },
-            { label: "Mist — calm, soft slate", value: "mist" },
-            { label: "Signal — stark, high contrast", value: "signal" },
-            { label: "Concrete — industrial gray", value: "concrete" }]
-            }
-            onChange={(v) => { setTweak('palette', v); if (PALETTES[v] && PALETTES[v].accent) setTweak('accent', PALETTES[v].accent); }} />}
-              <TC label="Accent" value={tweaks.accent}
-            options={['#c8431f', '#1f5fa8', '#1f7a4a', '#2c2823', '#a02645', '#b8860b', '#e2725b', '#4a7a8c']}
-            onChange={(v) => setTweak('accent', v)} />
-            </TS>
-          </TP>
-        }
       </>);
 
   };
