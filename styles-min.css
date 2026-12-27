@@ -8,7 +8,7 @@
      · Back-to-top pill
    ───────────────────────────────────────────────────────────────────────── */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Inter+Tight:ital,wght@0,400..700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+/* Fonts are loaded from <link> tags in index.html (preconnect + stylesheet) so they start downloading immediately. */
 
 /* Defaults mirror the active "concrete" palette (JS may override at runtime) */
 :root {
@@ -211,22 +211,6 @@ button { font-family: inherit; }
   color: var(--pf-accent);
   position: relative;
 }
-.pf-display .accent .pf-orb {
-  position: absolute;
-  top: -0.12em;
-  right: -0.18em;
-  width: 0.22em;
-  height: 0.22em;
-  border-radius: 50%;
-  border: 2px solid var(--pf-accent);
-  background: transparent;
-  box-shadow: 0 0 22px 4px rgba(200,67,31,0.35);
-  animation: pf-orb 3.2s ease-in-out infinite;
-}
-@keyframes pf-orb {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.15); opacity: 0.7; }
-}
 
 .pf-display-sm {
   font-family: var(--pf-display);
@@ -273,7 +257,7 @@ button { font-family: inherit; }
 .pf-hero-bg--closeup { opacity: 0.5; mix-blend-mode: luminosity; -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,0.9) 30%); mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,0.9) 30%); }
 .pf-hero-bg--closeup img { filter: grayscale(1) contrast(1.02); object-position: center 30%; }
 .pf-hero > *:not(.pf-hero-bg) { position: relative; z-index: 1; }
-.pf-footer-credit { opacity: 0.6; font-size: 12px; }
+.pf-footer-credit { color: var(--pf-muted); font-size: 12px; }
 @media (max-width: 720px) {
   .pf-hero-bg { top: -100px; opacity: 0.12; }
 }
@@ -940,21 +924,16 @@ button { font-family: inherit; }
   object-position: center 20%;
   filter: contrast(1.02) saturate(0.96);
 }
-.pf-contact-portrait::before {
-  /* placeholder visual if image is missing/small */
-  content: '';
-  position: absolute; inset: 0;
-  background:
-    repeating-linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02) 1px, transparent 1px, transparent 16px);
-  pointer-events: none;
-}
 .pf-contact-portrait-cap {
   position: absolute;
   bottom: 16px; left: 16px;
+  z-index: 1;
   font-family: var(--pf-mono);
   font-size: 12px;
-  letter-spacing: 0.14em;
-  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: rgba(17,17,17,0.72);
+  padding: 6px 10px;
   text-transform: uppercase;
 }
 
@@ -995,7 +974,7 @@ button { font-family: inherit; }
 .pf-channel:hover .pf-channel-icon {
   color: var(--pf-accent);
   border-color: var(--pf-accent);
-  background: rgba(200,67,31,0.06);
+  background: color-mix(in srgb, var(--pf-ink) 5%, transparent);
 }
 .pf-channel-icon svg { width: 20px; height: 20px; stroke-width: 1.5; }
 .pf-channel-body { display: flex; flex-direction: column; gap: 4px; }
@@ -1053,7 +1032,7 @@ a.pf-channel-v:hover { color: var(--pf-accent); }
   display: flex; gap: 24px; flex-wrap: wrap;
   font-family: var(--pf-mono);
   font-size: 12px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
   color: var(--pf-muted);
 }
 .pf-footer-meta a { color: var(--pf-ink-3); transition: color 200ms; }
@@ -1209,3 +1188,60 @@ body.theme-industrial .pf-hero-lede{color:var(--pf-ink-3);font-weight:400}
   .pf-hero .pf-hero-strip,body.theme-industrial .pf-hero .pf-hero-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;justify-content:stretch;align-items:start}
   .pf-hero .pf-hero-strip-item{min-width:0}
 }
+
+/* ═══ Design review fixes (Dec 2026) ═══════════════════════════════════════ */
+
+/* Skip link: first focusable element, visible only on keyboard focus */
+.pf-skip{position:fixed;left:16px;top:-80px;z-index:200;background:var(--pf-ink);color:var(--pf-paper);font-weight:600;font-size:14px;padding:12px 18px;transition:top 160ms ease-out}
+.pf-skip:focus,.pf-skip:focus-visible{top:12px;outline:2px solid var(--pf-paper);outline-offset:2px}
+.pf-page:focus{outline:none}
+.pf-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Hero: role line sits under the headline as plain text (no eyebrow label) */
+.pf-hero-role{margin:22px 0 0;font-family:var(--pf-sans);font-size:clamp(17px,1.6vw,21px);font-weight:600;letter-spacing:-0.01em;color:var(--pf-ink-2)}
+/* Hero copy reads against a near-solid paper scrim instead of the striped photo */
+body.theme-industrial .pf-hero-lede{color:var(--pf-ink-2)}
+.pf-hero::after{background:radial-gradient(ellipse 80% 78% at 30% 50%,color-mix(in srgb,var(--pf-paper) 94%,transparent) 0%,color-mix(in srgb,var(--pf-paper) 72%,transparent) 55%,transparent 85%)}
+@media (max-width:720px){
+  .pf-hero::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--pf-paper) 70%,transparent) 0%,color-mix(in srgb,var(--pf-paper) 92%,transparent) 30%,var(--pf-paper) 100%)}
+  .pf-hero-bg{opacity:0.1}
+}
+
+/* Background rotor: visible atmosphere, eased back where it sits under copy */
+.pf-rotor-bg{opacity:0.42}
+@media (max-width:1280px){.pf-rotor-bg{opacity:0.28}}
+
+/* Readability: balanced line endings in running copy */
+.pf-section p,.pf-hero-lede,.pf-pub-list li,.pf-rsx-sub,.pf-edu-thesis{text-wrap:pretty}
+
+/* Projects: give the figures more room on desktop */
+@media (min-width:901px){.pf-fp-row{grid-template-columns:96px minmax(0,1fr) minmax(380px,0.85fr)}}
+
+/* Publications: DOI link after each citation */
+.pf-pub-link{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-family:var(--pf-mono);font-size:0.72em;font-weight:600;letter-spacing:0.04em;color:var(--pf-ink);border-bottom:1px solid var(--pf-line-strong);padding:2px 0;transition:border-color 200ms,color 200ms}
+.pf-pub-link:hover{border-bottom-color:var(--pf-ink)}
+.pf-pub-list li:hover{padding-left:0}
+.pf-pub-list li.pf-pub{display:grid;grid-template-columns:minmax(0,60ch) auto;justify-content:space-between;align-items:baseline;gap:12px 40px}
+@media (max-width:720px){.pf-pub-list li.pf-pub{grid-template-columns:1fr}.pf-pub-link{justify-self:start}}
+
+/* Labels that sat just under 4.5:1 over the hero photo */
+body.theme-industrial .pf-hero-strip-k,.pf-timeline-t{color:var(--pf-ink-3)}
+.pf-hero-role{text-wrap:balance}
+
+/* Slideshow: 24px hit areas on desktop (44px stays on touch), plus a pause toggle */
+@media (min-width:721px) and (pointer:fine){
+  .pf-fp-slide-dots{gap:0;padding:0 4px}
+  .pf-fp-slide-dot,.pf-fp-slide-dot:hover,.pf-fp-slide-dot.is-on{position:relative;width:24px;height:24px;border-radius:0;background:transparent;transform:none}
+  .pf-fp-slide-dot::before{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(255,255,255,0.45);transition:background 200ms,transform 200ms}
+  .pf-fp-slide-dot:hover::before{background:rgba(255,255,255,0.8)}
+  .pf-fp-slide-dot.is-on::before{background:#fff;transform:scale(1.15)}
+}
+.pf-fp-slide-toggle{display:grid;place-items:center;width:24px;height:24px;padding:0;margin-left:2px;border:none;background:transparent;color:#fff;cursor:pointer;opacity:0.85;transition:opacity 200ms}
+.pf-fp-slide-toggle:hover{opacity:1}
+.pf-fp-slide-toggle svg{width:10px;height:10px}
+@media (max-width:720px),(pointer:coarse){.pf-fp-slide-toggle{width:44px;height:44px}}
+
+/* Hero photo: fit to the hero's height and anchor right, so the whole rotor shadow shows beside the copy instead of a cropped strip */
+.pf-hero-bg:not(.pf-hero-bg--closeup) img{left:auto;right:0;width:auto;height:100%;min-width:44%;object-fit:cover;object-position:right center;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 28%);mask-image:linear-gradient(to right,transparent 0%,#000 28%)}
+.pf-hero::after{background:radial-gradient(ellipse 62% 75% at 24% 50%,color-mix(in srgb,var(--pf-paper) 92%,transparent) 0%,color-mix(in srgb,var(--pf-paper) 60%,transparent) 55%,transparent 82%)}
+@media (min-width:721px){.pf-hero-bg{opacity:0.2}}

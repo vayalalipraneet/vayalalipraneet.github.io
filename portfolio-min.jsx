@@ -40,7 +40,7 @@ const Portfolio = (() => {
 
   const HERO_LINE = {
     head: <>Designing how new aircraft <span className="accent">fly</span></>,
-    lede: <>I'm an aerospace engineer with a deep passion for <span className="accent-soft" style={{ color: "#44443F" }}>aviation</span> — building the <span className="accent-soft" style={{ color: "#000000" }}>flight dynamics models</span>, <span className="accent-soft" style={{ color: "#000000" }}>control laws</span> and <span className="accent-soft" style={{ color: "#000000" }}>engineering simulators</span> that take VTOL aircraft from clean-sheet design to <span className="accent-soft" style={{ color: "#44443F" }}>certified flight</span>. A decade across rotorcraft research, real-time simulation and flight test.</>
+    lede: <>I'm an aerospace engineer with a deep passion for <span className="accent-soft" style={{ color: "#44443F" }}>aviation</span>, building the <span className="accent-soft" style={{ color: "#000000" }}>flight dynamics models</span>, <span className="accent-soft" style={{ color: "#000000" }}>control laws</span> and <span className="accent-soft" style={{ color: "#000000" }}>engineering simulators</span> that take VTOL aircraft from clean-sheet design to <span className="accent-soft" style={{ color: "#44443F" }}>certified flight</span>. A decade across rotorcraft research, real-time simulation and flight test.</>
   };
 
   const SECTIONS = [
@@ -93,19 +93,24 @@ const Portfolio = (() => {
 
   }
 
-  // Slideshow — auto-rotates between images with crossfade
+  // Slideshow: auto-rotates between images with crossfade.
+  // Pauses while hovered or focused, and can be paused outright with the toggle.
   function Slideshow({ images, alt = '', interval = 4500 }) {
     const [idx, setIdx] = useState(0);
+    const [hold, setHold] = useState(false);
+    const [stopped, setStopped] = useState(() => prefersReducedMotion());
+    const paused = hold || stopped;
     useEffect(() => {
-      if (!images || images.length < 2) return;
-      if (prefersReducedMotion()) return;
+      if (!images || images.length < 2 || paused) return;
       const id = setInterval(() => {
         setIdx((i) => (i + 1) % images.length);
       }, interval);
       return () => clearInterval(id);
-    }, [images, interval]);
+    }, [images, interval, paused]);
     return (
-      <div className="pf-fp-slides">
+      <div className="pf-fp-slides"
+      onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
+      onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
         {images.map((src, i) =>
         <img
           key={src}
@@ -129,6 +134,15 @@ const Portfolio = (() => {
             onClick={() => setIdx(i)} />
 
           )}
+          <button
+            type="button"
+            className="pf-fp-slide-toggle"
+            aria-label={stopped ? 'Play slideshow' : 'Pause slideshow'}
+            onClick={() => setStopped((s) => !s)}>
+            {stopped ?
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg> :
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 12 12"><path d="M3 1.5h2v9H3zM7 1.5h2v9H7z" fill="currentColor" /></svg>}
+          </button>
         </div>
       </div>);
 
@@ -225,11 +239,11 @@ const Portfolio = (() => {
       <section id="top" className="pf-hero">
         <div className="pf-hero-bg" aria-hidden="true"><img src={bgSrc} {...dims(bgSrc)} alt=""/></div>
         <Reveal>
-          <div className="pf-kicker"><span style={{ fontSize: "15px" }}>SR. GUIDANCE, NAVIGATION & CONTROL ENGINEER</span></div>
+          <h1 className="pf-display">{line.head}</h1>
         </Reveal>
 
         <Reveal delay={80}>
-          <h1 className="pf-display">{line.head}</h1>
+          <p className="pf-hero-role">Senior Guidance, Navigation &amp; Control Engineer</p>
         </Reveal>
 
         <Reveal delay={140}>
@@ -288,14 +302,13 @@ const Portfolio = (() => {
     return <div className="pf-rotor-bg" aria-hidden="true"><img src="images/rotor-isolated-hd.webp" {...dims('images/rotor-isolated-hd.webp')} loading="lazy" decoding="async" ref={ref} alt=""/></div>;
   }
 
-  function SectionHead({ kicker, title, accent, aside }) {
+  // Section heading: the h2 carries the section; the nav already names it,
+  // so there is no separate eyebrow label above it.
+  function SectionHead({ title, accent, aside }) {
     return (
       <div className="pf-section-head">
         <div>
           <Reveal>
-            <div className="pf-kicker">{kicker}</div>
-          </Reveal>
-          <Reveal delay={60}>
             <h2 className="pf-display-sm">
               {title}{accent && <> <span className="accent">{accent}</span></>}
             </h2>
@@ -374,7 +387,7 @@ const Portfolio = (() => {
     return (
       <section id="practice" className="pf-section pf-cap-section">
         <RotorBg />
-        <SectionHead kicker="What I do" title="Flight dynamics, control" accent="& simulation" />
+        <SectionHead title="Flight dynamics, control" accent="& simulation" />
         <div className="pf-cap-grid">
           {cards.map((c, i) =>
           <Reveal key={i} delay={i * 60} className={`pf-cap-card pf-cap-kind-${c.kind}`}>
@@ -412,7 +425,7 @@ const Portfolio = (() => {
       title: 'VoloCity & XPro flight simulators',
       sub: 'Engineering Simulation · Certification toward EASA SC-VTOL',
       body: [
-      'Engineering simulators across fixed-base dome and motion-based mixed-reality platforms — flight dynamics models, SIL/HIL integration of avionics, V&V against bench and flight test data, and the development process under EASA MOC-2 SC-VTOL (MOC4 VTOL.2500(b)).',
+      'Engineering simulators across fixed-base dome and motion-based mixed-reality platforms: flight dynamics models, SIL/HIL integration of avionics, V&V against bench and flight test data, and the development process under EASA MOC-2 SC-VTOL (MOC4 VTOL.2500(b)).',
       'Planning and coordination of simulator development to support aircraft design and certification. Predictive handling-qualities, aeroelastic and aeroservoelastic stability analysis for notch-filter design and safety-of-flight evidence.'],
 
       image: 'images/VoloCity_Aircraft_Flying_in_Bruchsal.webp',
@@ -434,9 +447,10 @@ const Portfolio = (() => {
       sub: '4-person team · 1-month prototype → refined product',
       body: [
       'Developed XR ground control station software for precision flight-test point execution within a 4-person team, progressing from a 1-month prototype to a refined implementation.',
-      'The station was demonstrated as part of the public VoloCity flight-test campaign — see the clip on LinkedIn.'],
+      'The station was demonstrated as part of the public VoloCity flight-test campaign. See the clip on LinkedIn.'],
 
       image: 'images/xr-ground-control-station.webp',
+      imageAlt: 'XR ground control station display showing a flight-test corridor over the airfield',
       video: 'https://www.linkedin.com/posts/volocopter_evtol-advancedairmobility-volocopter-activity-7435664822572068864-jeFx',
       cta: { label: 'Watch on LinkedIn', href: 'https://www.linkedin.com/posts/volocopter_evtol-advancedairmobility-volocopter-activity-7435664822572068864-jeFx' }
     },
@@ -456,7 +470,7 @@ const Portfolio = (() => {
       title: 'Quadcopter flight-control test bench',
       sub: 'Pixhawk · Raspberry Pi companion computer · PX4 / ROS',
       body: [
-      'A small carbon-frame quadcopter I\'m building as a personal flight-control test bench — a Pixhawk autopilot paired with a Raspberry Pi companion computer for onboard compute.',
+      'A small carbon-frame quadcopter I\'m building as a personal flight-control test bench: a Pixhawk autopilot paired with a Raspberry Pi companion computer for onboard compute.',
       'The platform is a sandbox to implement and explore custom flight control laws, trajectory planning, and autonomous flight in GPS-denied environments.'],
 
       image: 'images/quad-testbench-1.webp',
@@ -478,7 +492,7 @@ const Portfolio = (() => {
       sub: 'Damage-tolerant Fly-by-Wire · UH-60 & Compound Helicopter',
       body: [
       'PhD dissertation at Rensselaer (Prof. Farhan Gandhi) on adaptive and robust fly-by-wire flight control strategies that tolerate degradation of control effectors on VTOL aircraft with redundancy.',
-      'Nonlinear flight simulation and ADS-33E handling-qualities analysis on UH-60 Black Hawk and a derivative compound helicopter — published in JAHS and CEAS Aero. Journal.'],
+      'Nonlinear flight simulation and ADS-33E handling-qualities analysis on UH-60 Black Hawk and a derivative compound helicopter, published in JAHS and CEAS Aero. Journal.'],
 
       image: 'images/compoundheli.webp',
       imageAlt: 'Compound helicopter derived from the UH-60 Black Hawk',
@@ -496,7 +510,7 @@ const Portfolio = (() => {
       title: 'Extreme-altitude mountain rescue VTOL',
       sub: 'Synchropter design · VFS 36th Student Design Competition · 2018',
       body: [
-      'Proposed a synchropter VTOL concept capable of search-and-rescue missions at the summit of Mt. Everest — where only one helicopter has ever landed.',
+      'Proposed a synchropter VTOL concept capable of search-and-rescue missions at the summit of Mt. Everest, where only one helicopter has ever landed.',
       'Developed a 6-DOF flight dynamics model and analyzed autonomous dynamics under degraded visual environment, freezing temperatures and thin air. Third place, graduate category.'],
 
       image: 'images/synchropter-rescue.webp',
@@ -507,7 +521,7 @@ const Portfolio = (() => {
 
     return (
       <section id="work" className="pf-section pf-fp-section">
-        <SectionHead kicker="Selected Projects" title="Built across" accent="a decade" aside={`${projects.length} of many.`} />
+        <SectionHead title="Built across" accent="a decade" />
         <div className="pf-fp">
           {projects.map((p, i) =>
           <Reveal key={i} delay={i * 60} className="pf-fp-row">
@@ -528,7 +542,7 @@ const Portfolio = (() => {
               <div className={`pf-fp-fig${p.imageFit === 'contain' ? ' pf-fp-fig-contain' : ''}`}>
                 {p.video ?
               <a href={p.video} target="_blank" rel="noopener" className="pf-fp-fig-link" aria-label={`Watch ${p.title} on LinkedIn`}>
-                    <img src={p.image} {...dims(p.image)} loading="lazy" decoding="async" alt="" />
+                    <img src={p.image} {...dims(p.image)} loading="lazy" decoding="async" alt={p.imageAlt || ''} />
                   </a> :
               p.images && p.images.length > 1 ?
               <Slideshow images={p.images} alt={p.imageAlt || p.title} /> :
@@ -548,7 +562,6 @@ const Portfolio = (() => {
     return (
       <section id="research" className="pf-section">
         <SectionHead
-          kicker="Past Research"
           title="A decade of"
           accent="rotorcraft"
           aside={`${D.research.length} programmes`} />
@@ -568,6 +581,21 @@ const Portfolio = (() => {
 
   }
 
+  // A publication is either a plain citation string or { text, doi }.
+  function Pub({ p }) {
+    if (typeof p === 'string') return <li>{p}</li>;
+    return (
+      <li className="pf-pub">
+        <span className="pf-pub-text">{p.text}</span>
+        {p.doi &&
+        <a className="pf-pub-link" href={p.url || `https://doi.org/${p.doi}`} target="_blank" rel="noopener">
+            DOI<span className="pf-sr"> {p.doi} (opens in a new tab)</span> <span aria-hidden="true">↗</span>
+          </a>
+        }
+      </li>);
+
+  }
+
   function Writing() {
     const [open, setOpen] = useState(false);
     const journal = D.publications.journal;
@@ -575,10 +603,9 @@ const Portfolio = (() => {
     return (
       <section id="writing" className="pf-section">
         <SectionHead
-          kicker="Writing & Awards"
           title="Peer-reviewed"
           accent="work"
-          aside={`${journal.length}J · ${conference.length}C · ${D.publications.awards.length}A`} />
+          aside={`${journal.length} journal · ${conference.length} conference · ${D.publications.awards.length} awards`} />
         <Reveal>
           <div className="pf-pub-block">
             <div className="pf-pub-hd">
@@ -586,7 +613,7 @@ const Portfolio = (() => {
               <span className="pf-pub-count">{journal.length}</span>
             </div>
             <ul className="pf-pub-list">
-              {journal.map((p, i) => <li key={i}>{p}</li>)}
+              {journal.map((p, i) => <Pub key={i} p={p} />)}
             </ul>
           </div>
         </Reveal>
@@ -594,12 +621,12 @@ const Portfolio = (() => {
           <div className="pf-pub-block">
             <div className="pf-pub-hd">
               Conference Proceedings
-              <button className="pf-pub-toggle" onClick={() => setOpen((o) => !o)}>
-                {open ? '— Show less' : `+ Show all (${conference.length})`}
+              <button type="button" className="pf-pub-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+                {open ? 'Show fewer' : `Show all ${conference.length}`}
               </button>
             </div>
             <ul className="pf-pub-list">
-              {(open ? conference : conference.slice(0, 3)).map((p, i) => <li key={i}>{p}</li>)}
+              {(open ? conference : conference.slice(0, 3)).map((p, i) => <Pub key={i} p={p} />)}
             </ul>
           </div>
         </Reveal>
@@ -628,10 +655,10 @@ const Portfolio = (() => {
     const groups = D.skills;
     return (
       <section id="stack" className="pf-section">
-        <SectionHead kicker="Skills" title="Tools, languages," accent="standards" />
+        <SectionHead title="Tools, languages," accent="standards" />
         <Reveal>
           <p className="pf-practice-lede">
-            A working list of what I use day-to-day — and a sense of where I focus.
+            A working list of what I use day-to-day, and a sense of where I focus.
           </p>
         </Reveal>
         <div className="pf-practice">
@@ -667,7 +694,7 @@ const Portfolio = (() => {
   function CV() {
     return (
       <section id="cv" className="pf-section">
-        <SectionHead kicker="Education" title="Schools &" accent="theses" aside={`${D.education.length} degrees`} />
+        <SectionHead title="Schools &" accent="theses" aside={`${D.education.length} degrees`} />
         <div className="pf-edu">
           {D.education.map((e, i) =>
           <Reveal key={i} delay={i * 40} className="pf-edu-row">
@@ -692,7 +719,7 @@ const Portfolio = (() => {
     };
     return (
       <section id="contact" className="pf-section">
-        <SectionHead kicker="Contact" title="Build something that" accent="matters" />
+        <SectionHead title="Build something that" accent="matters" />
         <div className="pf-contact">
           <Reveal className="pf-contact-portrait">
             <img src="images/praneet-headshot.webp" {...dims('images/praneet-headshot.webp')} loading="lazy" decoding="async" alt="Portrait of Praneet Vayalali" />
@@ -797,8 +824,9 @@ const Portfolio = (() => {
 
     return (
       <>
+        <a className="pf-skip" href="#main">Skip to content</a>
         <Navbar />
-        <div className="pf-page">
+        <main id="main" tabIndex={-1} className="pf-page">
           <Hero />
           <Capabilities />
           <Practice />
@@ -807,7 +835,7 @@ const Portfolio = (() => {
           <Writing />
           <CV />
           <Contact />
-        </div>
+        </main>
       </>);
 
   };
