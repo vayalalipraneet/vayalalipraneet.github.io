@@ -40,7 +40,7 @@ const Portfolio = (() => {
 
   const HERO_LINE = {
     head: <>Designing how new aircraft <span className="accent">fly</span></>,
-    lede: <>I'm an aerospace engineer with a deep passion for <span className="accent-soft" style={{ color: "#44443F" }}>aviation</span>, building the <span className="accent-soft" style={{ color: "#000000" }}>flight dynamics models</span>, <span className="accent-soft" style={{ color: "#000000" }}>control laws</span> and <span className="accent-soft" style={{ color: "#000000" }}>engineering simulators</span> that take VTOL aircraft from clean-sheet design to <span className="accent-soft" style={{ color: "#44443F" }}>certified flight</span>. A decade across rotorcraft research, real-time simulation and flight test.</>
+    lede: <>I'm an aerospace engineer with a deep passion for aviation, building the <span className="accent-soft">flight dynamics models</span>, <span className="accent-soft">control laws</span> and <span className="accent-soft">engineering simulators</span> that take VTOL aircraft from clean-sheet design to certified flight. A decade across rotorcraft research, real-time simulation and flight test.</>
   };
 
   const SECTIONS = [
@@ -243,35 +243,17 @@ const Portfolio = (() => {
         </Reveal>
 
         <Reveal delay={80}>
-          <p className="pf-hero-role">Senior Guidance, Navigation &amp; Control Engineer</p>
+          <p className="pf-hero-role">Senior Guidance, Navigation &amp; Control Engineer<span className="pf-hero-role-at"> · Archer Aviation · Munich</span></p>
         </Reveal>
 
         <Reveal delay={140}>
           <p className="pf-hero-lede">{line.lede}</p>
         </Reveal>
 
-        <Reveal delay={220} className="pf-hero-strip">
-          <div className="pf-hero-strip-item">
-            <span className="pf-hero-strip-k">Currently</span>
-            <span className="pf-hero-strip-v">ARCHER AVIATION</span>
-          </div>
-          <div className="pf-hero-strip-item">
-            <span className="pf-hero-strip-k">Based</span>
-            <span className="pf-hero-strip-v">Munich, DE</span>
-          </div>
-          <div className="pf-hero-strip-item">
-            <span className="pf-hero-strip-k">Since</span>
-            <span className="pf-hero-strip-v">Oct 2026</span>
-          </div>
-          <div className="pf-hero-strip-item">
-            <span className="pf-hero-strip-k">Education</span>
-            <span className="pf-hero-strip-v">PhD · RPI · 2021</span>
-          </div>
-        </Reveal>
         <Reveal delay={260} className="pf-timeline">
-          <div className="pf-timeline-node"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2016–21</span><span className="pf-timeline-n">PHD · RENSSELAER POLYTECHNIC INSTITUTE<span style={{ letterSpacing: "0.96px" }}> · NY</span></span></div>
-          <div className="pf-timeline-node"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2021–26</span><span className="pf-timeline-n">VOLOCOPTER TECHNOLOGIES · FLIGHT SCIENCE<span style={{ letterSpacing: "0.96px" }}> · DE</span></span></div>
-          <div className="pf-timeline-node is-now"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2026–</span><span className="pf-timeline-n">ARCHER AVIATION · GNC<span style={{ color: "#26261f", fontWeight: 500, letterSpacing: "0.96px" }}> · DE</span></span></div>
+          <div className="pf-timeline-node"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2016–21</span><span className="pf-timeline-n">PhD · Rensselaer Polytechnic Institute · NY</span></div>
+          <div className="pf-timeline-node"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2021–26</span><span className="pf-timeline-n">Volocopter Technologies · Flight Science · DE</span></div>
+          <div className="pf-timeline-node is-now"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2026–</span><span className="pf-timeline-n">Archer Aviation · GNC · DE</span></div>
         </Reveal>
 
 
@@ -413,8 +395,8 @@ const Portfolio = (() => {
   function Work() {
     const projects = [
     {
-      tag: 'LIVE · VOLOCITY',
-      tagColor: 'green',
+      tag: 'VOLOCOPTER · 2021–26',
+      tagColor: 'accent',
       icon:
       <svg aria-hidden="true" focusable="false" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M28 8 L44 22 L28 36 L12 22 Z" />
@@ -434,7 +416,7 @@ const Portfolio = (() => {
       cta: { label: 'Learn more about Volocopter', href: 'https://www.volocopter.com' }
     },
     {
-      tag: 'VIDEO · VOLOCOPTER',
+      tag: 'VOLOCOPTER · 2026',
       tagColor: 'accent',
       icon:
       <svg aria-hidden="true" focusable="false" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">

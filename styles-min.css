@@ -1245,3 +1245,31 @@ body.theme-industrial .pf-hero-strip-k,.pf-timeline-t{color:var(--pf-ink-3)}
 .pf-hero-bg:not(.pf-hero-bg--closeup) img{left:auto;right:0;width:auto;height:100%;min-width:44%;object-fit:cover;object-position:right center;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 28%);mask-image:linear-gradient(to right,transparent 0%,#000 28%)}
 .pf-hero::after{background:radial-gradient(ellipse 62% 75% at 24% 50%,color-mix(in srgb,var(--pf-paper) 92%,transparent) 0%,color-mix(in srgb,var(--pf-paper) 60%,transparent) 55%,transparent 82%)}
 @media (min-width:721px){.pf-hero-bg{opacity:0.2}}
+
+/* Hero P3 polish (Dec 2026) */
+/* Timeline dots keep their size, so long labels can't squeeze them and shift the text */
+.pf-timeline-dot{flex:none}
+@media (min-width:1200px){
+  /* Timeline: wider columns for the two past roles, the current one spans the rest */
+  .pf-timeline{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,2fr) minmax(0,2fr);column-gap:24px}
+  .pf-timeline-node{padding-right:16px}
+  .pf-timeline-node.is-now{grid-column:3 / span 2}
+  .pf-timeline::before{right:auto;width:66.667%}
+}
+/* Year ranges stay on one line */
+.pf-timeline-t{white-space:nowrap}
+@media (min-width:721px){.pf-timeline-n{text-wrap:balance}}
+/* Nav: name sits on the page's left edge, links and Contact on the right edge */
+@media (min-width:1101px){
+  body.theme-industrial .pf-navbar .pf-navbar-bar{justify-content:flex-start !important;box-sizing:border-box;width:100%;max-width:1376px;margin:0 auto;padding:0 24px}
+  body.theme-industrial .pf-navbar-links{margin-left:auto}
+}
+/* Research row titles wrap into even lines */
+.pf-rsx-body h3{text-wrap:balance}
+/* Hero: info row removed; the timeline carries the career, with the rule the row used to have */
+.pf-hero .pf-timeline{border-top:1px solid var(--pf-line-strong);padding-top:24px;margin-top:56px}
+.pf-hero .pf-timeline::before{top:29px}
+.pf-hero-role-at{font-weight:500;color:var(--pf-ink-3)}
+/* Intro: only the three skills are emphasised, in ink */
+body.theme-industrial .pf-hero-lede .accent-soft{color:var(--pf-ink);font-weight:500}
+body.theme-industrial .pf-hero-lede{max-width:570px}
