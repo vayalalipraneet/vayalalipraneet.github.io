@@ -1,8 +1,8 @@
 // Shared portfolio data — pulled from existing site content
 window.PORTFOLIO_DATA = {
   name: "Praneet Vayalali",
-  role: "Flight Simulation Engineer",
-  company: "Volocopter GmbH",
+  role: "Senior Guidance, Navigation & Control Engineer",
+  company: "Archer Aviation",
   location: "Greater Munich Metropolitan Area, Germany",
   email: "vayalalipraneet@gmail.com",
   linkedin: "https://www.linkedin.com/in/praneetvayalali/",
@@ -13,7 +13,7 @@ window.PORTFOLIO_DATA = {
     technical: "Flight dynamics · Control law design · Handling qualities · Aeroelasticity",
   },
   about: [
-    "Flight Simulation Engineer at Volocopter Technologies in Germany, working on flight dynamics and control for the VoloCity and XPro eVTOL aircraft.",
+    "Senior Guidance, Navigation & Control Engineer at Archer Aviation in Munich. Previously Flight Simulation Engineer at Volocopter Technologies, working on flight dynamics and control for the VoloCity and XPro eVTOL aircraft.",
     "PhD in Aeronautical Engineering from Rensselaer Polytechnic Institute, where my dissertation focused on damage-tolerant control allocation for VTOL aircraft using redundant control effectors and modern control design techniques.",
     "I work across the stack — from high-fidelity desktop simulation and pilot-in-the-loop simulators to real-world flight test analysis — as a flight physics generalist comfortable bridging analysis, design, and certification.",
   ],
@@ -31,7 +31,7 @@ window.PORTFOLIO_DATA = {
       { name: "MATLAB / Simulink", level: 95 },
       { name: "CONDUIT", level: 90 },
       { name: "CIFER", level: 80 },
-      { name: "LabView", level: 75 },
+      { name: "LabVIEW", level: 75 },
       { name: "X-Plane", level: 75 },
       { name: "Ansys Fluent", level: 70 },
       { name: "Abaqus", level: 60 },
@@ -91,9 +91,14 @@ window.PORTFOLIO_DATA = {
     },
   ],
   currentRole: {
+    title: "Senior Guidance, Navigation & Control Engineer",
+    org: "Archer Aviation",
+    when: "Oct 2026 – Present",
+  },
+  previousRole: {
     title: "Flight Simulation Engineer — Flight Science",
     org: "Volocopter Technologies GmbH",
-    when: "Dec 2021 – Present",
+    when: "Dec 2021 – 2026",
     bullets: [
       "Developed XR ground control station software for precision flight-test execution within a 4-person team — from 1-month prototype to refined production implementation.",
       "Built engineering flight simulators for VoloCity and XPro: flight dynamics modeling, SIL/HIL integration of avionics, across fixed-base dome and motion-based mixed-reality platforms.",
@@ -184,7 +189,7 @@ window.PORTFOLIO_DATA = {
       { text: "Vayalali, P., McKay, M., Krishnamurthi, J., Gandhi, F., “Swashplate Actuator Failure Compensation for UH-60 Black Hawk using Horizontal Stabilator,” AHS 74th Annual Forum, 2018.", doi: "10.4050/F-0074-2018-12789", url: "https://saemobilus.sae.org/papers/swashplate-actuator-failure-compensation-uh-60-black-hawk-cruise-using-horizontal-stabilator-f-0074-2018-12789" },
     ],
     awards: [
-      { what: "3rd Place, VFS 36th Annual Student Design Competition", where: "Virginia, USA", when: "2018" },
+      { what: "3rd Place, VFS 36th Annual Student Design Competition", where: "Virginia, USA", when: "2019" },
       { what: "Runner-up, AHS Northeast Region Robert L. Lichten Award", where: "Stratford, USA", when: "2017" },
       { what: "2nd Place, RC Aircraft Modeling, Amrita TechFest", where: "Coimbatore, India", when: "2012" },
       { what: "1st Place, SAE College Aero-Modeling Tier I", where: "Coimbatore, India", when: "2010" },

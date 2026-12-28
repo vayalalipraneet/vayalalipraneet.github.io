@@ -24,9 +24,6 @@ const Portfolio = (() => {
     'images/rotor-isolated-hd.webp': [1435, 1391],
     'images/synchropter-rescue.webp': [1920, 986],
     'images/uh60b.webp': [1920, 1115],
-    'images/volocity-closeup.webp': [1920, 1440],
-    'images/volocity-shadow.webp': [1920, 1833],
-    'images/volocity-vertiport.webp': [1920, 1440],
     'images/xpro.webp': [1920, 1280],
     'images/xr-ground-control-station.webp': [1920, 1115],
     'images/midnight-cutout.webp': [1642, 521],
@@ -51,7 +48,8 @@ const Portfolio = (() => {
   ['stack', 'Skills'],
   ['work', 'Projects'],
   ['research', 'Research'],
-  ['writing', 'Writing']];
+  ['writing', 'Publications'],
+  ['cv', 'Education']];
 
 
   // Scroll-spy
@@ -194,35 +192,29 @@ const Portfolio = (() => {
   function Navbar() {
     const active = useScrollSpy([...SECTIONS.map((s) => s[0]), 'contact']);
     const [menuOpen, setMenuOpen] = useState(false);
-    const click = (id) => (e) => {
-      e.preventDefault();
-      setMenuOpen(false);
-      const el = document.getElementById(id);
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-      }
-    };
+    // Links are plain anchors: the URL, Back button and keyboard focus follow the section.
+    const close = () => setMenuOpen(false);
+    const current = (id) => active === id ? 'true' : undefined;
     return (
       <nav className={`pf-navbar ${menuOpen ? 'is-open' : ''}`} aria-label="Main">
         <div className="pf-navbar-menu" id="pf-navbar-menu">
           {SECTIONS.map(([id, name]) =>
-          <a key={id} href={`#${id}`} onClick={click(id)}
+          <a key={id} href={`#${id}`} onClick={close} aria-current={current(id)}
           className={`pf-navbar-menu-link ${active === id ? 'is-active' : ''}`}>{name}</a>
           )}
-          <a href="#contact" onClick={click('contact')} className="pf-navbar-menu-link pf-navbar-menu-cta">Contact</a>
+          <a href="#contact" onClick={close} aria-current={current('contact')} className="pf-navbar-menu-link pf-navbar-menu-cta">Contact</a>
         </div>
-        <div className="pf-navbar-bar" style={{ justifyContent: "center", alignItems: "center" }}>
-          <a href="#top" onClick={click('top')} className="pf-navbar-brand">
+        <div className="pf-navbar-bar">
+          <a href="#top" onClick={close} className="pf-navbar-brand">
             Praneet Vayalali
           </a>
           <div className="pf-navbar-links">
             {SECTIONS.map(([id, name]) =>
-            <a key={id} href={`#${id}`} onClick={click(id)}
+            <a key={id} href={`#${id}`} onClick={close} aria-current={current(id)}
             className={`pf-navbar-link ${active === id ? 'is-active' : ''}`}>{name}</a>
             )}
           </div>
-          <a href="#contact" onClick={click('contact')} className={`pf-navbar-cta ${active === 'contact' ? 'is-active' : ''}`}>Contact</a>
+          <a href="#contact" onClick={close} aria-current={current('contact')} className={`pf-navbar-cta ${active === 'contact' ? 'is-active' : ''}`}>Contact</a>
           <button type="button" className="pf-navbar-burger"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-controls="pf-navbar-menu"
@@ -278,6 +270,12 @@ const Portfolio = (() => {
 
         <Reveal delay={140}>
           <p className="pf-hero-lede">{line.lede}</p>
+        </Reveal>
+
+        <Reveal delay={200} className="pf-hero-actions">
+          <a className="pf-hero-link" href={`mailto:${D.email}`}>Email</a>
+          <a className="pf-hero-link" href={D.linkedin}>LinkedIn</a>
+          <a className="pf-hero-link" href={D.scholar}>Google Scholar</a>
         </Reveal>
 
         <Reveal delay={260} className="pf-timeline">
@@ -356,7 +354,7 @@ const Portfolio = (() => {
           </svg>,
 
       title: 'Flight dynamics',
-      body: '6-DOF nonlinear modeling, trim and linearization, system identification - from rotorcraft to multirotor eVTOL.'
+      body: '6-DOF nonlinear modeling, trim and linearization, system identification, from rotorcraft to multirotor eVTOL.'
     },
     {
       kind: 'photo',
@@ -387,7 +385,7 @@ const Portfolio = (() => {
           </svg>,
 
       title: 'Simulation & V&V',
-      body: 'Engineering simulators - fixed-base and motion-based with mixed reality - with SIL/HIL integration, validated against flight test.'
+      body: 'Fixed-base and motion-based engineering simulators with mixed reality and SIL/HIL integration, validated against flight test.'
     },
     {
       kind: 'photo',
@@ -405,7 +403,7 @@ const Portfolio = (() => {
           </svg>,
 
       title: 'Certification',
-      body: 'EASA SC-VTOL · MOC-2 (VTOL.2500(b)) · DO-178C · ARP 4754A - built into the development process.'
+      body: 'EASA SC-VTOL · MOC-2 (VTOL.2500(b)) · DO-178C · ARP 4754A, built into the development process.'
     }];
 
     return (
@@ -419,7 +417,7 @@ const Portfolio = (() => {
             <>
                   <div className="pf-cap-iconel">{c.icon}</div>
                   <h3 className="pf-cap-title">{c.title}</h3>
-                  <p className="pf-cap-body" style={{ fontSize: "20px" }}>{c.body}</p>
+                  <p className="pf-cap-body">{c.body}</p>
                 </> :
 
             <>
@@ -532,7 +530,7 @@ const Portfolio = (() => {
           </svg>,
 
       title: 'Extreme-altitude mountain rescue VTOL',
-      sub: 'Synchropter design · VFS 36th Student Design Competition · 2018',
+      sub: 'Synchropter design · VFS 36th Student Design Competition · 2019',
       body: [
       'Proposed a synchropter VTOL concept capable of search-and-rescue missions at the summit of Mt. Everest, where only one helicopter has ever landed.',
       'Developed a 6-DOF flight dynamics model and analyzed autonomous dynamics under degraded visual environment, freezing temperatures and thin air. Third place, graduate category.'],
@@ -555,8 +553,8 @@ const Portfolio = (() => {
               <div className="pf-fp-body">
                 <span className={`pf-fp-tag pf-fp-tag-${p.tagColor}`}>{p.tag}</span>
                 <h3>{p.title}</h3>
-                <div className="pf-fp-sub" style={{ fontSize: "20px" }}>{p.sub}</div>
-                {p.body.map((b, j) => <p key={j} style={{ fontSize: "20px" }}>{b}</p>)}
+                <div className="pf-fp-sub">{p.sub}</div>
+                {p.body.map((b, j) => <p key={j}>{b}</p>)}
                 {p.cta &&
               <a className="pf-fp-cta" href={p.cta.href}>
                     {p.cta.label}
@@ -588,16 +586,16 @@ const Portfolio = (() => {
         <SectionHead
           title="A decade of"
           accent="rotorcraft"
-          aside={`${D.research.length} programmes`} />
+          aside={`${D.research.length} programs`} />
         <div className="pf-rsx">
           {D.research.map((r, i) =>
           <Reveal key={i} delay={i * 40} className="pf-rsx-row">
-              <div className="pf-rsx-when" style={{ fontSize: "18px" }}>{r.when}</div>
+              <div className="pf-rsx-when">{r.when}</div>
               <div className="pf-rsx-body">
                 <h3>{r.title}</h3>
-                <div className="pf-rsx-sub" style={{ fontSize: "20px" }}>{r.where} · {r.advisor}</div>
+                <div className="pf-rsx-sub">{r.where} · {r.advisor}</div>
               </div>
-              <div className="pf-rsx-tag" style={{ fontSize: "18px" }}>{r.role}</div>
+              <div className="pf-rsx-tag">{r.role}</div>
             </Reveal>
           )}
         </div>
@@ -633,7 +631,7 @@ const Portfolio = (() => {
         <Reveal>
           <div className="pf-pub-block">
             <div className="pf-pub-hd">
-              Journal Articles
+              <h3>Journal Articles</h3>
               <span className="pf-pub-count">{journal.length}</span>
             </div>
             <ul className="pf-pub-list">
@@ -644,28 +642,28 @@ const Portfolio = (() => {
         <Reveal delay={80}>
           <div className="pf-pub-block">
             <div className="pf-pub-hd">
-              Conference Proceedings
+              <h3>Conference Proceedings</h3>
               <button type="button" className="pf-pub-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
                 {open ? 'Show fewer' : `Show all ${conference.length}`}
               </button>
             </div>
-            <ul className="pf-pub-list">
-              {(open ? conference : conference.slice(0, 3)).map((p, i) => <Pub key={i} p={p} />)}
+            <ul className={`pf-pub-list${open ? '' : ' is-short'}`}>
+              {conference.map((p, i) => <Pub key={i} p={p} />)}
             </ul>
           </div>
         </Reveal>
         <Reveal delay={160}>
           <div className="pf-pub-block">
             <div className="pf-pub-hd">
-              Awards & Honours
+              <h3>Awards & Honors</h3>
               <span className="pf-pub-count">{D.publications.awards.length}</span>
             </div>
             <ul className="pf-pub-list pf-awd-list">
               {D.publications.awards.map((a, i) =>
               <li key={i}>
-                  <span className="pf-awd-yr" style={{ fontSize: "15px" }}>{a.when}</span>
+                  <span className="pf-awd-yr">{a.when}</span>
                   <span>{a.what}</span>
-                  <span className="pf-awd-where" style={{ fontSize: "15px" }}>{a.where}</span>
+                  <span className="pf-awd-where">{a.where}</span>
                 </li>
               )}
             </ul>
@@ -687,7 +685,7 @@ const Portfolio = (() => {
         </Reveal>
         <div className="pf-practice">
           <Reveal className="pf-practice-row">
-            <div className="pf-practice-k" style={{ fontSize: "20px" }}>Domain</div>
+            <div className="pf-practice-k">Domain</div>
             <div className="pf-practice-v">
               {D.expertise.map((e, i) =>
               <React.Fragment key={e.title}>
@@ -699,7 +697,7 @@ const Portfolio = (() => {
           </Reveal>
           {Object.entries(groups).map(([group, items], gi) =>
           <Reveal key={group} delay={gi * 40} className="pf-practice-row">
-              <div className="pf-practice-k" style={{ fontSize: "20px" }}>{group}</div>
+              <div className="pf-practice-k">{group}</div>
               <div className="pf-practice-v">
                 {items.map((s, i) =>
               <React.Fragment key={s.name}>
@@ -722,11 +720,11 @@ const Portfolio = (() => {
         <div className="pf-edu">
           {D.education.map((e, i) =>
           <Reveal key={i} delay={i * 40} className="pf-edu-row">
-              <div className="pf-edu-when" style={{ fontSize: "15px", width: "200px" }}>{e.when}</div>
-              <div className="pf-edu-body" style={{ padding: "5px" }}>
-                <h3 style={{ margin: "0px 0px 6px", padding: "0px" }}>{e.degree}</h3>
-                <div className="pf-edu-school" style={{ fontSize: "18px", padding: "0px" }}>{e.school} <span className="pf-muted">· {e.where}</span></div>
-                <div className="pf-edu-thesis"><em style={{ fontSize: "15px", padding: "0px" }}>{e.thesis}</em> · {e.advisor}</div>
+              <div className="pf-edu-when">{e.when}</div>
+              <div className="pf-edu-body">
+                <h3>{e.degree}</h3>
+                <div className="pf-edu-school">{e.school} <span className="pf-muted">· {e.where}</span></div>
+                <div className="pf-edu-thesis"><em>{e.thesis}</em> · {e.advisor}</div>
               </div>
               <div className="pf-edu-gpa">{e.gpa}</div>
             </Reveal>
@@ -737,10 +735,6 @@ const Portfolio = (() => {
   }
 
   function Contact() {
-    const back = (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-    };
     return (
       <section id="contact" className="pf-section">
         <SectionHead title="Build something that" accent="matters" />
@@ -750,76 +744,50 @@ const Portfolio = (() => {
             <div className="pf-contact-portrait-cap">Munich · 2026</div>
           </Reveal>
           <Reveal delay={80} className="pf-channels">
-            <div className="pf-channels-hd" style={{ fontSize: "20px" }}>Direct channels</div>
+            <div className="pf-channels-hd">Direct channels</div>
             <a href={`mailto:${D.email}`} className="pf-channel">
               <div className="pf-channel-icon"><Icon.mail /></div>
               <div className="pf-channel-body">
-                <div className="pf-channel-k" style={{ fontSize: "15px" }}>Email</div>
-                <div className="pf-channel-v" style={{ fontSize: "20px" }}>{D.email}</div>
+                <div className="pf-channel-k">Email</div>
+                <div className="pf-channel-v">{D.email}</div>
               </div>
             </a>
             <a href={D.linkedin} className="pf-channel">
               <div className="pf-channel-icon"><Icon.linkedin /></div>
               <div className="pf-channel-body">
-                <div className="pf-channel-k" style={{ fontSize: "15px" }}>LinkedIn</div>
+                <div className="pf-channel-k">LinkedIn</div>
                 <div className="pf-channel-v">linkedin.com/in/praneetvayalali</div>
               </div>
             </a>
             <a href={D.scholar} className="pf-channel">
               <div className="pf-channel-icon"><Icon.scholar /></div>
               <div className="pf-channel-body">
-                <div className="pf-channel-k" style={{ fontSize: "15px" }}>Google Scholar</div>
-                <div className="pf-channel-v" style={{ fontSize: "20px" }}>scholar.google.com</div>
+                <div className="pf-channel-k">Google Scholar</div>
+                <div className="pf-channel-v">scholar.google.com</div>
               </div>
             </a>
             <div className="pf-channel">
               <div className="pf-channel-icon"><Icon.map /></div>
               <div className="pf-channel-body">
-                <div className="pf-channel-k" style={{ fontSize: "15px" }}>Location</div>
-                <div className="pf-channel-v" style={{ fontSize: "20px" }}>{D.location}</div>
+                <div className="pf-channel-k">Location</div>
+                <div className="pf-channel-v">{D.location}</div>
               </div>
             </div>
           </Reveal>
         </div>
 
         <div className="pf-footer">
-          <button className="pf-back-top" onClick={back}>
-            <span className="pf-back-top-arrow">↑</span>
+          <a className="pf-back-top" href="#top">
+            <span className="pf-back-top-arrow" aria-hidden="true">↑</span>
             <span>Back to top</span>
-          </button>
+          </a>
           <div className="pf-footer-meta">
             <span>© {new Date().getFullYear()} Praneet Vayalali</span>
-            <span className="pf-footer-credit" title="Hero images: Volocopter GmbH · Archer Aviation · Rotor render: Henry Chervenka" style={{ cursor: "help" }}>Image credits</span>
             <a href={D.linkedin}>LinkedIn ↗</a>
             <a href={D.scholar}>Scholar ↗</a>
             <a href={`mailto:${D.email}`}>Email ↗</a>
           </div>
-        </div>
-      </section>);
-
-  }
-
-  function Now() {
-    return (
-      <section className="pf-section" style={{ paddingTop: 60, borderBottom: 'none' }}>
-        <SectionHead kicker="Now" title="What I'm" accent="up to" />
-        <div className="pf-now">
-          <Reveal className="pf-now-row">
-            <div className="pf-now-k">Building</div>
-            <div className="pf-now-v">XR ground control station and engineering flight simulators for the <em>VoloCity</em> and <em>XPro</em> programmes.</div>
-          </Reveal>
-          <Reveal delay={40} className="pf-now-row">
-            <div className="pf-now-k">At</div>
-            <div className="pf-now-v"><a href="https://archer.com">Archer Aviation</a> — Sr. GNC Engineer, from Oct 2026. Previously <a href="https://www.volocopter.com">Volocopter</a>, 2021–2026.</div>
-          </Reveal>
-          <Reveal delay={80} className="pf-now-row">
-            <div className="pf-now-k">Lately</div>
-            <div className="pf-now-v">Aeroservoelastic stability for notch-filter design. Handling-qualities flight-test support.</div>
-          </Reveal>
-          <Reveal delay={120} className="pf-now-row">
-            <div className="pf-now-k">Learning</div>
-            <div className="pf-now-v">PX4 and ROS on the side. EASA MOC-2 revisions.</div>
-          </Reveal>
+          <p className="pf-footer-credit">Image credits: Archer Aviation (Midnight), Volocopter GmbH (VoloCity, XPro), Henry Chervenka (rotor render)</p>
         </div>
       </section>);
 
@@ -844,6 +812,18 @@ const Portfolio = (() => {
       r.setProperty('--pf-pill-fg', p.pillFg);
       document.body.classList.toggle('theme-industrial', true);
       r.setProperty('--pf-rotor-w', THEME.rotorWidth + 'px');
+      // The page renders after load, so follow a shared section link once the section exists.
+      const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!target) return;
+      // Fonts can shift the layout: land again once they are in, unless the visitor has moved on.
+      const land = () => target.scrollIntoView({ behavior: 'instant' });
+      let moved = false;
+      const stop = () => { moved = true; };
+      const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+      events.forEach((n) => window.addEventListener(n, stop, { once: true, passive: true }));
+      land();
+      document.fonts.ready.then(() => { if (!moved) land(); });
+      return () => events.forEach((n) => window.removeEventListener(n, stop));
     }, []);
 
     return (

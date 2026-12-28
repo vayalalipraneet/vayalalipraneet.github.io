@@ -179,22 +179,6 @@ button { font-family: inherit; }
 }
 
 /* ─── Section heading kicker ───────────────────────────────────────────── */
-.pf-kicker {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--pf-mono);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  color: var(--pf-ink-3);
-  text-transform: uppercase;
-  font-weight: 500;
-  margin-bottom: 22px;
-}
-.pf-kicker::before {
-  content: '//';
-  color: var(--pf-accent);
-  font-weight: 600;
-  letter-spacing: 0;
-}
 
 /* ─── Display headlines ───────────────────────────────────────────────── */
 .pf-display {
@@ -537,22 +521,6 @@ button { font-family: inherit; }
   color: var(--pf-ink-3);
 }
 
-.pf-hero-strip {
-  margin-top: 60px;
-  padding: 22px 0;
-  border-top: 1px solid var(--pf-line);
-  border-bottom: 1px solid var(--pf-line);
-  display: flex; gap: 48px; flex-wrap: wrap;
-  font-family: var(--pf-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: var(--pf-ink-3);
-  text-transform: uppercase;
-}
-.pf-hero-strip-item { display: flex; flex-direction: column; gap: 2px; }
-.pf-hero-strip-k { color: var(--pf-muted); font-size: 12px; }
-.pf-hero-strip-v { color: var(--pf-ink); font-weight: 600; }
-
 .pf-hero-actions {
   margin-top: 36px;
   display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
@@ -598,38 +566,6 @@ button { font-family: inherit; }
 }
 
 /* ─── Now ──────────────────────────────────────────────────────────────── */
-.pf-now {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0 56px;
-}
-.pf-now-row {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 20px;
-  padding: 22px 0;
-  border-top: 1px solid var(--pf-line);
-  align-items: baseline;
-}
-.pf-now-k {
-  font-family: var(--pf-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--pf-muted);
-  text-transform: uppercase;
-  padding-top: 4px;
-}
-.pf-now-v {
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--pf-ink);
-}
-.pf-now-v em { color: var(--pf-accent); font-style: normal; font-weight: 500; }
-.pf-now-v a {
-  border-bottom: 1px solid var(--pf-line-strong);
-  transition: color 200ms, border-color 200ms;
-}
-.pf-now-v a:hover { color: var(--pf-accent); border-bottom-color: var(--pf-accent); }
 
 /* ─── Work cards ──────────────────────────────────────────────────────── */
 .pf-work {
@@ -1066,12 +1002,12 @@ a.pf-channel-v:hover { color: var(--pf-accent); }
   .pf-navbar .pf-navbar-cta { display: none; }
   .pf-navbar-burger { display: flex; }
   .pf-navbar.is-open .pf-navbar-menu { display: flex; }
-  .pf-now, .pf-work, .pf-contact { grid-template-columns: 1fr; gap: 24px; }
-  .pf-rsx-row, .pf-edu-row, .pf-now-row, .pf-practice-row {
+  .pf-work, .pf-contact{ grid-template-columns: 1fr; gap: 24px; }
+  .pf-rsx-row, .pf-edu-row, .pf-practice-row{
     grid-template-columns: 1fr; gap: 6px;
   }
   .pf-section { padding: 80px 0; }
-  .pf-hero-strip { gap: 24px; }
+
   .pf-cap-grid { grid-template-columns: 1fr 1fr; }
   .pf-fp-row { grid-template-columns: 1fr; gap: 20px; }
   .pf-fp-row .pf-fp-fig { aspect-ratio: 16 / 10; }
@@ -1082,7 +1018,7 @@ a.pf-channel-v:hover { color: var(--pf-accent); }
   .pf-display { font-size: clamp(46px, 13vw, 72px); }
   .pf-display-sm { font-size: clamp(36px, 10vw, 56px); }
   .pf-hero-lede { font-size: clamp(22px, 6vw, 30px); margin-top: 36px; }
-  .pf-hero-strip { gap: 20px 32px; }
+
   .pf-fp-body h3 { font-size: 28px; }
 }
 
@@ -1101,18 +1037,12 @@ body.theme-industrial .pf-navbar-menu-link{color:var(--pf-ink-3);border-radius:0
 body.theme-industrial .pf-navbar-menu-link:hover,body.theme-industrial .pf-navbar-menu-link.is-active{color:var(--pf-ink);background:transparent}
 body.theme-industrial .pf-navbar-menu-cta{background:var(--pf-ink);color:var(--pf-paper)}
 body.theme-industrial .pf-display{letter-spacing:-0.03em}
-body.theme-industrial .pf-kicker{letter-spacing:0.22em;text-transform:uppercase}
-body.theme-industrial .pf-kicker::before{content:'';width:28px;height:1px;background:var(--pf-ink-3)}
+
 body.theme-industrial .pf-cap-card,body.theme-industrial .pf-fp-icon,body.theme-industrial .pf-fp-fig,body.theme-industrial .pf-fp-extra,body.theme-industrial .pf-work-fig,body.theme-industrial .pf-contact-portrait,body.theme-industrial .pf-tag,body.theme-industrial .pf-chip{border-radius:0}
 @media (max-width:900px){body.theme-industrial .pf-navbar{left:0;right:0;top:0;border-radius:0;padding:6px 18px}}
 body.theme-industrial .pf-hero-bg{display:block}
 body.theme-industrial .pf-hero-lede{font-size:18px;line-height:1.65;color:var(--pf-ink-3);max-width:620px;margin-top:28px;font-weight:400}
-body.theme-industrial .pf-hero-strip{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--pf-line-strong);border-bottom:none;padding:16px 0 0;margin-top:56px}
-body.theme-industrial .pf-hero-strip-item{display:flex;flex-direction:column;gap:6px;border:none;padding:0}
-body.theme-industrial .pf-hero-strip-k,body.theme-industrial .pf-hero-strip-v{font-family:var(--pf-mono);font-size:15px;letter-spacing:0.16em;text-transform:uppercase}
-body.theme-industrial .pf-hero-strip-k{color:var(--pf-muted)}
-body.theme-industrial .pf-hero-strip-v{color:var(--pf-ink-2);font-weight:500}
-@media (max-width:720px){body.theme-industrial .pf-hero-strip{flex-wrap:wrap;gap:18px 28px}}
+
 .pf-navbar-cta{white-space:nowrap}
 body.theme-industrial .pf-display .accent,body.theme-industrial .pf-display-sm .accent{color:var(--pf-ink)}
 .pf-contact-portrait img{filter:saturate(0.72) contrast(1.03)}
@@ -1160,7 +1090,7 @@ body.theme-industrial .pf-hero-lede{color:var(--pf-ink-3);font-weight:400}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;transition-delay:0ms !important;scroll-behavior:auto !important}
-  .pf-display .accent .pf-orb{animation:none}
+
   .pf-reveal{opacity:1;transform:none}
 }
 
@@ -1185,8 +1115,7 @@ body.theme-industrial .pf-hero-lede{color:var(--pf-ink-3);font-weight:400}
 @media (max-width:720px){
   .pf-navbar .pf-navbar-bar{justify-content:space-between !important;width:100%}
   .pf-navbar-burger{margin-left:auto}
-  .pf-hero .pf-hero-strip,body.theme-industrial .pf-hero .pf-hero-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;justify-content:stretch;align-items:start}
-  .pf-hero .pf-hero-strip-item{min-width:0}
+
 }
 
 /* ═══ Design review fixes (Dec 2026) ═══════════════════════════════════════ */
@@ -1225,7 +1154,7 @@ body.theme-industrial .pf-hero-lede{color:var(--pf-ink-2)}
 @media (max-width:720px){.pf-pub-list li.pf-pub{grid-template-columns:1fr}.pf-pub-link{justify-self:start}}
 
 /* Labels that sat just under 4.5:1 over the hero photo */
-body.theme-industrial .pf-hero-strip-k,.pf-timeline-t{color:var(--pf-ink-3)}
+.pf-timeline-t{color:var(--pf-ink-3)}
 .pf-hero-role{text-wrap:balance}
 
 /* Slideshow: 24px hit areas on desktop (44px stays on touch), plus a pause toggle */
@@ -1260,7 +1189,7 @@ body.theme-industrial .pf-hero-strip-k,.pf-timeline-t{color:var(--pf-ink-3)}
 .pf-timeline-t{white-space:nowrap}
 @media (min-width:721px){.pf-timeline-n{text-wrap:balance}}
 /* Nav: name sits on the page's left edge, links and Contact on the right edge */
-@media (min-width:1101px){
+@media (min-width:901px){
   body.theme-industrial .pf-navbar .pf-navbar-bar{justify-content:flex-start !important;box-sizing:border-box;width:100%;max-width:1376px;margin:0 auto;padding:0 24px}
   body.theme-industrial .pf-navbar-links{margin-left:auto}
 }
@@ -1316,3 +1245,50 @@ body.theme-industrial .pf-hero-lede{max-width:570px}
 .pf-hero-toggle:focus-visible{outline:2px solid var(--pf-ink);outline-offset:2px}
 .pf-hero-toggle svg{width:11px;height:11px}
 @media (max-width:720px),(pointer:coarse){.pf-hero-toggle{width:44px;height:44px;top:-46px;right:-12px}}
+
+/* ── Whole-page review fixes (28 Dec 2026) ── */
+/* Type sizes that used to be set inline */
+body.theme-industrial .pf-page :is(.pf-cap-body,.pf-fp-sub,.pf-fp-body p,.pf-rsx-sub,.pf-practice-k,.pf-channels-hd,.pf-channel-v){font-size:20px}
+body.theme-industrial .pf-page :is(.pf-rsx-when,.pf-rsx-tag,.pf-edu-school){font-size:18px}
+body.theme-industrial .pf-page :is(.pf-awd-yr,.pf-awd-where,.pf-edu-when,.pf-edu-thesis em,.pf-channel-k){font-size:15px}
+body.theme-industrial .pf-page .pf-edu-when{width:200px}
+body.theme-industrial .pf-page .pf-edu-body{padding:5px}
+body.theme-industrial .pf-page .pf-edu-body h3{margin:0 0 6px;padding:0}
+.pf-pub-hd h3{margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+/* Section links: stop clear of the fixed nav; #top goes all the way up */
+.pf-section{scroll-margin-top:80px}
+.pf-hero{scroll-margin-top:200px}
+.pf-hero-actions{margin-top:26px;gap:12px 26px}
+.pf-hero-link{font-size:16px}
+/* Seven nav links need tighter spacing on small laptops; the name stays on the page's left edge */
+@media (min-width:901px) and (max-width:1199px){
+  body.theme-industrial .pf-navbar .pf-navbar-link{padding-left:8px;padding-right:8px;letter-spacing:0.06em}
+}
+@media (max-width:900px){body.theme-industrial .pf-navbar .pf-navbar-bar{justify-content:space-between;box-sizing:border-box;width:100%;padding:0 6px}}
+a.pf-back-top{text-decoration:none}
+.pf-footer{flex-wrap:wrap}
+.pf-footer-credit{flex-basis:100%;margin:0;line-height:1.6}
+/* Phones: award name on its own line under the year and place */
+@media (max-width:720px){
+  .pf-awd-list li{grid-template-columns:auto 1fr;gap:4px 16px}
+  .pf-awd-list li>span:nth-child(2){grid-column:1 / -1;grid-row:2}
+  .pf-awd-list .pf-awd-where{justify-self:end}
+}
+@media (max-width:720px),(pointer:coarse){
+  .pf-pub-link{position:relative}
+  .pf-pub-link::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+}
+/* Collapsed list shows three papers on screen, all of them on paper */
+@media screen{.pf-pub-list.is-short>li:nth-child(n+4){display:none}}
+/* Print and save as PDF: show every section, drop screen-only parts */
+@media print{
+  .pf-reveal{opacity:1 !important;transform:none !important;transition:none !important}
+  .pf-navbar,.pf-skip,.pf-rotor-bg,.pf-hero-toggle,.pf-fp-slide-dots,.pf-pub-toggle,.pf-back-top{display:none !important}
+  .pf-page{padding-top:0}
+  .pf-section{padding:32px 0}
+  .pf-fp-row,.pf-cap-card,.pf-rsx-row,.pf-edu-row,.pf-pub,.pf-channel{break-inside:avoid}
+  h2,h3,.pf-section-head,.pf-pub-hd{break-after:avoid}
+  .pf-page .pf-fp-row{grid-template-columns:minmax(0,1fr) 42%;gap:24px;padding:24px 0}
+  .pf-page .pf-fp-row>:first-child{display:none}
+  .pf-page .pf-fp-row .pf-fp-fig{aspect-ratio:4 / 3;min-height:0;height:auto}
+}
