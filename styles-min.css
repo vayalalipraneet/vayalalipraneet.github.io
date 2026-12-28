@@ -1273,3 +1273,46 @@ body.theme-industrial .pf-hero-strip-k,.pf-timeline-t{color:var(--pf-ink-3)}
 /* Intro: only the three skills are emphasised, in ink */
 body.theme-industrial .pf-hero-lede .accent-soft{color:var(--pf-ink);font-weight:500}
 body.theme-industrial .pf-hero-lede{max-width:570px}
+
+/* ── Hero background: aircraft that take turns, and a drawing for the PhD stop ── */
+.pf-hero .pf-hero-bg{opacity:1;mix-blend-mode:multiply;-webkit-mask-image:none;mask-image:none}
+.pf-hero .pf-hero-layer{opacity:0}
+.pf-hero .pf-hero-layer--archer.is-on{opacity:0.36}
+.pf-hero .pf-hero-layer--volo.is-on{opacity:0.46} /* whiter airframe, so a little stronger to match Midnight's tone */
+.pf-hero .pf-hero-layer--rpi.is-on{opacity:0.3}
+.pf-hero-bg img.pf-hero-layer--rpi{object-fit:contain;object-position:right center;top:12%;height:76%}
+/* Cut-outs sit just above the timeline, right of the text, and never outgrow the hero */
+.pf-hero .pf-hero-bg img.pf-hero-aircraft{top:auto;bottom:184px;right:max(4px,calc(50vw - 1150px));width:min(50vw,960px);min-width:0;height:auto;object-fit:contain;filter:none;-webkit-mask-image:none;mask-image:none}
+@media (max-width:1399px){.pf-hero .pf-hero-bg img.pf-hero-aircraft{width:max(38vw,calc(100vw - 700px));bottom:204px}}
+@media (max-width:1099px){.pf-hero .pf-hero-layer--archer.is-on{opacity:0.28}.pf-hero .pf-hero-layer--volo.is-on{opacity:0.36}}
+@media (max-width:899px){.pf-hero .pf-hero-bg img.pf-hero-aircraft{bottom:232px}}
+/* Phones: the aircraft gets its own band above the headline */
+@media (max-width:720px){
+  .pf-hero{padding-top:calc(31.8vw + 40px)}
+  .pf-hero .pf-hero-bg{top:0}
+  .pf-hero .pf-hero-bg img{top:0;height:auto;width:100%}
+  .pf-hero .pf-hero-bg img.pf-hero-aircraft{top:0;bottom:auto;width:96%;right:2%}
+  .pf-hero .pf-hero-layer--archer.is-on{opacity:0.36}
+  .pf-hero .pf-hero-layer--volo.is-on{opacity:0.46}
+}
+/* The readability veil is only needed for the drawing, which runs behind the text */
+.pf-hero:has(.pf-hero-aircraft.is-on)::after{opacity:0}
+/* Slow, even crossfade; quicker when a timeline stop is picked by hand; none with reduced motion */
+@media (prefers-reduced-motion:no-preference){
+  .pf-hero .pf-hero-layer,.pf-hero::after{transition:opacity 2400ms cubic-bezier(0.45,0,0.55,1)}
+  .pf-hero:has(.pf-timeline-node:is(:hover,:focus-visible)) .pf-hero-layer,.pf-hero:has(.pf-timeline-node:is(:hover,:focus-visible))::after{transition-duration:600ms}
+  @starting-style{.pf-hero .pf-hero-layer.is-on{opacity:0}}
+}
+/* Timeline stops as controls */
+.pf-timeline button.pf-timeline-node{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0 16px 0 0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:4px}
+.pf-timeline button.pf-timeline-node:focus-visible{outline:2px solid var(--pf-ink);outline-offset:6px}
+.pf-timeline button.pf-timeline-node .pf-timeline-n{transition:color 200ms}
+.pf-timeline button.pf-timeline-node:hover .pf-timeline-n,.pf-timeline .pf-timeline-node.is-shown .pf-timeline-n{color:var(--pf-ink)}
+.pf-timeline .pf-timeline-node.is-shown:not(.is-now) .pf-timeline-dot{border-color:var(--pf-ink);box-shadow:inset 0 0 0 2px var(--pf-paper);background:var(--pf-ink)}
+@media (max-width:720px){.pf-timeline button.pf-timeline-node{min-height:44px;padding:0;width:100%}}
+/* Pause/play for the aircraft rotation, at the free end of the timeline */
+.pf-hero-toggle{position:absolute;right:0;top:18px;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;background:none;color:var(--pf-ink-3);cursor:pointer;border-radius:4px}
+.pf-hero-toggle:hover{color:var(--pf-ink)}
+.pf-hero-toggle:focus-visible{outline:2px solid var(--pf-ink);outline-offset:2px}
+.pf-hero-toggle svg{width:11px;height:11px}
+@media (max-width:720px),(pointer:coarse){.pf-hero-toggle{width:44px;height:44px;top:-46px;right:-12px}}

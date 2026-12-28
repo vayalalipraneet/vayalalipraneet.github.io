@@ -28,7 +28,9 @@ const Portfolio = (() => {
     'images/volocity-shadow.webp': [1920, 1833],
     'images/volocity-vertiport.webp': [1920, 1440],
     'images/xpro.webp': [1920, 1280],
-    'images/xr-ground-control-station.webp': [1920, 1115]
+    'images/xr-ground-control-station.webp': [1920, 1115],
+    'images/midnight-cutout.webp': [1642, 521],
+    'images/volocity-cutout.webp': [1569, 472]
   };
   const dims = (src) => {
     const d = IMG_DIMS[src];
@@ -232,12 +234,40 @@ const Portfolio = (() => {
 
   }
 
+  const HERO_STOPS = [
+    { key: 'rpi', t: '2016–21', n: 'PhD · Rensselaer Polytechnic Institute · NY', label: 'compound helicopter drawing' },
+    { key: 'volo', t: '2021–26', n: 'Volocopter Technologies · Flight Science · DE', label: 'VoloCity' },
+    { key: 'archer', t: '2026–', n: 'Archer Aviation · GNC · DE', now: true, label: 'Archer Midnight' }
+  ];
+
+  // Hero background: cut-out aircraft that take turns, plus a drawing shown only from its timeline stop.
+  const HERO_LAYERS = [
+    { key: 'archer', src: 'images/midnight-cutout.webp', aircraft: true },
+    { key: 'volo', src: 'images/volocity-cutout.webp', aircraft: true },
+    { key: 'rpi', src: 'images/compoundheli.webp' }
+  ];
+  const HERO_ROTATION = ['archer', 'volo'];
+  const HERO_ROTATE_MS = 5000;
+
   function Hero() {
     const line = HERO_LINE;
-    const bgSrc = 'images/volocity-shadow.webp';
+    const [pick, setPick] = useState('');
+    // Midnight and VoloCity take turns every 5 s. Holds while a timeline stop is hovered or focused.
+    const [turn, setTurn] = useState(0);
+    const [stopped, setStopped] = useState(() => prefersReducedMotion());
+    useEffect(() => {
+      if (pick || stopped) return;
+      const id = setInterval(() => setTurn((i) => (i + 1) % HERO_ROTATION.length), HERO_ROTATE_MS);
+      return () => clearInterval(id);
+    }, [pick, stopped]);
+    const shown = pick || HERO_ROTATION[turn];
     return (
       <section id="top" className="pf-hero">
-        <div className="pf-hero-bg" aria-hidden="true"><img src={bgSrc} {...dims(bgSrc)} alt=""/></div>
+        <div className="pf-hero-bg" aria-hidden="true">
+          {HERO_LAYERS.map((l) =>
+          <img key={l.key} className={`pf-hero-layer pf-hero-layer--${l.key}${l.aircraft ? ' pf-hero-aircraft' : ''}${shown === l.key ? ' is-on' : ''}`} src={l.src} {...dims(l.src)} alt="" />
+          )}
+        </div>
         <Reveal>
           <h1 className="pf-display">{line.head}</h1>
         </Reveal>
@@ -251,12 +281,24 @@ const Portfolio = (() => {
         </Reveal>
 
         <Reveal delay={260} className="pf-timeline">
-          <div className="pf-timeline-node"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2016–21</span><span className="pf-timeline-n">PhD · Rensselaer Polytechnic Institute · NY</span></div>
-          <div className="pf-timeline-node"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2021–26</span><span className="pf-timeline-n">Volocopter Technologies · Flight Science · DE</span></div>
-          <div className="pf-timeline-node is-now"><span className="pf-timeline-dot"></span><span className="pf-timeline-t">2026–</span><span className="pf-timeline-n">Archer Aviation · GNC · DE</span></div>
+          {HERO_STOPS.map((st) => {
+            const inner = <><span className="pf-timeline-dot"></span><span className="pf-timeline-t">{st.t}</span><span className="pf-timeline-n">{st.n}</span></>;
+            const cls = `pf-timeline-node${st.now ? ' is-now' : ''}${shown === st.key ? ' is-shown' : ''}`;
+            return (
+              <button key={st.key} type="button" className={cls} aria-pressed={shown === st.key}
+                aria-label={`${st.t}, ${st.n}. Show the ${st.label} behind the headline`}
+                onMouseEnter={() => setPick(st.key)} onMouseLeave={() => setPick('')}
+                onFocus={() => setPick(st.key)} onBlur={() => setPick('')}
+                onClick={() => setPick(st.key)}>{inner}</button>);
+          })}
+          <button type="button" className="pf-hero-toggle"
+            aria-label={stopped ? 'Play aircraft rotation' : 'Pause aircraft rotation'}
+            onClick={() => setStopped((x) => !x)}>
+            {stopped ?
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg> :
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 12 12"><path d="M3 1.5h2v9H3zM7 1.5h2v9H7z" fill="currentColor" /></svg>}
+          </button>
         </Reveal>
-
-
       </section>);
 
   }
@@ -747,7 +789,7 @@ const Portfolio = (() => {
           </button>
           <div className="pf-footer-meta">
             <span>© {new Date().getFullYear()} Praneet Vayalali</span>
-            <span className="pf-footer-credit" title="Hero image: Volocopter GmbH · Rotor render: Henry Chervenka" style={{ cursor: "help" }}>Image credits</span>
+            <span className="pf-footer-credit" title="Hero images: Volocopter GmbH · Archer Aviation · Rotor render: Henry Chervenka" style={{ cursor: "help" }}>Image credits</span>
             <a href={D.linkedin}>LinkedIn ↗</a>
             <a href={D.scholar}>Scholar ↗</a>
             <a href={`mailto:${D.email}`}>Email ↗</a>
