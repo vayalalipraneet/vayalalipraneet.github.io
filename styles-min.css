@@ -1280,6 +1280,16 @@ a.pf-back-top{text-decoration:none}
   .pf-pub-link{position:relative}
   .pf-pub-link::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 }
+/* Phones: projects lead with the photo; no icon tile, tighter text and gaps (screen only, print has its own layout) */
+@media screen and (max-width:720px){
+  .pf-page .pf-fp-row{padding:32px 0;gap:18px}
+  .pf-page .pf-fp-row .pf-fp-icon{display:none}
+  .pf-page .pf-fp-row .pf-fp-fig{order:-1}
+  body.theme-industrial .pf-page .pf-fp-row :is(.pf-fp-sub,.pf-fp-body p){font-size:17px;line-height:1.5}
+  .pf-page .pf-fp-row .pf-fp-sub{margin-bottom:12px}
+  .pf-page .pf-fp-row .pf-fp-body p{margin-bottom:10px}
+  .pf-page .pf-fp-row .pf-fp-tag{margin-bottom:10px}
+}
 /* Collapsed list shows three papers on screen, all of them on paper */
 @media screen{.pf-pub-list.is-short>li:nth-child(n+4){display:none}}
 /* Print and save as PDF: show every section, drop screen-only parts */
