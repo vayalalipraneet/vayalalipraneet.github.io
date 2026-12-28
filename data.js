@@ -1,64 +1,51 @@
-// Shared portfolio data — pulled from existing site content
+// Content lists shown on the page. Hero, expertise cards and projects live in portfolio-min.jsx.
 window.PORTFOLIO_DATA = {
-  name: "Praneet Vayalali",
-  role: "Senior Guidance, Navigation & Control Engineer",
-  company: "Archer Aviation",
   location: "Greater Munich Metropolitan Area, Germany",
   email: "vayalalipraneet@gmail.com",
   linkedin: "https://www.linkedin.com/in/praneetvayalali/",
   scholar: "https://scholar.google.com/citations?user=oqfmzbAAAAAJ",
-  taglines: {
-    long: "Designing the flight dynamics, controls, and simulators that take next-generation VTOL aircraft to certification.",
-    short: "Flight physics for next-generation VTOL.",
-    technical: "Flight dynamics · Control law design · Handling qualities · Aeroelasticity",
-  },
-  about: [
-    "Senior Guidance, Navigation & Control Engineer at Archer Aviation in Munich. Previously Flight Simulation Engineer at Volocopter Technologies, working on flight dynamics and control for the VoloCity and XPro eVTOL aircraft.",
-    "PhD in Aeronautical Engineering from Rensselaer Polytechnic Institute, where my dissertation focused on damage-tolerant control allocation for VTOL aircraft using redundant control effectors and modern control design techniques.",
-    "I work across the stack — from high-fidelity desktop simulation and pilot-in-the-loop simulators to real-world flight test analysis — as a flight physics generalist comfortable bridging analysis, design, and certification.",
-  ],
   expertise: [
-    { title: "Flight Dynamics & Control", note: "6-DOF nonlinear modeling; trim & linearization; modern + classical control" },
-    { title: "Flight Control Law Design", note: "Robust, adaptive, control allocation; CONDUIT-based tuning" },
-    { title: "Rotorcraft Aeromechanics", note: "Compound, coaxial, lift-offset, eVTOL configurations" },
-    { title: "Modeling & Simulation", note: "FLIGHTLAB RTS; SIL/HIL; fixed-base & motion-based simulators" },
-    { title: "Handling Qualities", note: "ADS-33E; MOC-2 SC-VTOL; piloted assessment" },
-    { title: "Aeroelasticity", note: "Aeroservoelastic stability; notch filter design; SoF evidence" },
+    { title: "Flight Dynamics & Control" },
+    { title: "Flight Control Law Design" },
+    { title: "Rotorcraft Aeromechanics" },
+    { title: "Modeling & Simulation" },
+    { title: "Handling Qualities" },
+    { title: "Aeroelasticity" },
   ],
   skills: {
     Software: [
-      { name: "FLIGHTLAB", level: 90 },
-      { name: "MATLAB / Simulink", level: 95 },
-      { name: "CONDUIT", level: 90 },
-      { name: "CIFER", level: 80 },
-      { name: "LabVIEW", level: 75 },
-      { name: "X-Plane", level: 75 },
-      { name: "Ansys Fluent", level: 70 },
-      { name: "Abaqus", level: 60 },
-      { name: "Xfoil", level: 60 },
+      { name: "FLIGHTLAB" },
+      { name: "MATLAB / Simulink" },
+      { name: "CONDUIT" },
+      { name: "CIFER" },
+      { name: "LabVIEW" },
+      { name: "X-Plane" },
+      { name: "Ansys Fluent" },
+      { name: "Abaqus" },
+      { name: "Xfoil" },
     ],
     Languages: [
-      { name: "C++", level: 90 },
-      { name: "Python", level: 90 },
+      { name: "C++" },
+      { name: "Python" },
     ],
     Interfaces: [
-      { name: "Serial (UART / RS-232)", level: 80 },
-      { name: "RS-422 / RS-485", level: 80 },
-      { name: "ARINC 429", level: 75 },
-      { name: "CAN", level: 75 },
+      { name: "Serial (UART / RS-232)" },
+      { name: "RS-422 / RS-485" },
+      { name: "ARINC 429" },
+      { name: "CAN" },
     ],
     "Standards & Methods": [
-      { name: "EASA SC-VTOL / MOC-2", level: 85 },
-      { name: "DO-178C", level: 80 },
-      { name: "ARP 4754A", level: 80 },
+      { name: "EASA SC-VTOL / MOC-2" },
+      { name: "DO-178C" },
+      { name: "ARP 4754A" },
     ],
     General: [
-      { name: "Git", level: 90 },
-      { name: "Linux", level: 85 },
-      { name: "Siemens Teamcenter", level: 80 },
-      { name: "PX4 / ROS", level: 75 },
-      { name: "LaTeX", level: 95 },
-      { name: "Microsoft Office Suite", level: 80 },
+      { name: "Git" },
+      { name: "Linux" },
+      { name: "Siemens Teamcenter" },
+      { name: "PX4 / ROS" },
+      { name: "LaTeX" },
+      { name: "Microsoft Office Suite" },
     ],
   },
   education: [
@@ -90,24 +77,6 @@ window.PORTFOLIO_DATA = {
       thesis: "Crack Detection in Wind Turbine Blades using Modal Analysis",
     },
   ],
-  currentRole: {
-    title: "Senior Guidance, Navigation & Control Engineer",
-    org: "Archer Aviation",
-    when: "Oct 2026 – Present",
-  },
-  previousRole: {
-    title: "Flight Simulation Engineer — Flight Science",
-    org: "Volocopter Technologies GmbH",
-    when: "Dec 2021 – 2026",
-    bullets: [
-      "Developed XR ground control station software for precision flight-test execution within a 4-person team — from 1-month prototype to refined production implementation.",
-      "Built engineering flight simulators for VoloCity and XPro: flight dynamics modeling, SIL/HIL integration of avionics, across fixed-base dome and motion-based mixed-reality platforms.",
-      "Performed V&V of integrated systems — flight controls, displays, motor & BMS models — against test-bench and flight-test data.",
-      "Defined and implemented development processes per EASA MOC-2 SC-VTOL (MOC4 VTOL.2500(b)) for the flight simulator.",
-      "Performed predictive handling qualities, aeroelastic and aeroservoelastic stability analysis for notch filter design and safety-of-flight evidence.",
-      "Supported preparation and review of simulator, handling qualities, and aeroelasticity certification documents.",
-    ],
-  },
   research: [
     {
       title: "Post-Damage Reconfiguration for Rotorcraft with Control Redundancy",
@@ -115,10 +84,6 @@ window.PORTFOLIO_DATA = {
       where: "Rensselaer Polytechnic Institute",
       when: "2016 – 2021",
       advisor: "Prof. Farhan Gandhi",
-      bullets: [
-        "Adaptive and robust fly-by-wire flight control strategies tolerant to damage / degradation of control effectors on redundant-control VTOL aircraft.",
-        "Nonlinear flight simulation and ADS-33E handling qualities analysis on UH-60 Black Hawk and derivative compound helicopter platforms.",
-      ],
     },
     {
       title: "Post-Failure Control Reconfiguration on a High-Speed Lift-Offset Coaxial Helicopter",
@@ -126,10 +91,6 @@ window.PORTFOLIO_DATA = {
       where: "Rensselaer Polytechnic Institute",
       when: "Aug 2019 – Oct 2021",
       advisor: "Prof. Farhan Gandhi",
-      bullets: [
-        "Investigated fault compensation in flight for a lift-offset coaxial helicopter by examining control interchangeability across the flight envelope.",
-        "Helped develop an elastic-blade coaxial-pusher trim model based on the X2 Technology demonstrator.",
-      ],
     },
     {
       title: "Frequency-Domain System Identification of a Small RUAV",
@@ -137,10 +98,6 @@ window.PORTFOLIO_DATA = {
       where: "Indian Institute of Technology Kanpur",
       when: "May 2015 – Jul 2016",
       advisor: "Prof. A. Abhishek",
-      bullets: [
-        "Characterized a 1 kg rotary-wing UAV using experimental frequency-domain system identification.",
-        "Extracted a 6-DOF bare-airframe linear state-space model for hover; validated experimentally.",
-      ],
     },
     {
       title: "Characterization and Modeling of Uncertainties in Composites",
@@ -148,10 +105,6 @@ window.PORTFOLIO_DATA = {
       where: "Structural Analysis Lab, Indian Institute of Technology Kanpur",
       when: "Aug 2013 – Jul 2014",
       advisor: "Dr. C.S. Upadhyay, Dr. P.M. Mohite",
-      bullets: [
-        "Conducted 500+ axial recoil tests on single carbon fibers (~10 µm) to determine compressive strength.",
-        "Statistically modeled scattering in strength across geometric parameters.",
-      ],
     },
     {
       title: "Crack Detection in Wind Turbine Blades using Modal Analysis",
@@ -159,18 +112,7 @@ window.PORTFOLIO_DATA = {
       where: "Amrita School of Engineering Coimbatore × National Aerospace Laboratories",
       when: "Aug 2012 – Jul 2013",
       advisor: "Dr. Laxman Vaitla, Dr. V.L. Satheesh",
-      bullets: [
-        "Examined frequency response of GFRP rectangular beams via FEA for varying delamination size and position.",
-        "Validated simulations against sinusoidal-sweep experimental tests; extended to rotating composite beams.",
-      ],
     },
-  ],
-  projects: [
-    { title: "Backstepping Control for a Variable-RPM Quadrotor", where: "RPI", when: "Jan – May 2019", note: "Backstepping vs PID feedback on a hobby-scale quadrotor." },
-    { title: "Extreme-Altitude Mountain Rescue Vehicle", where: "RPI", when: "Jan – May 2019", note: "Synchropter VTOL design for Everest-altitude search & rescue. 3rd place, VFS 36th Student Design Competition." },
-    { title: "Power Optimization for UH-60 in Cruise", where: "RPI", when: "Sep – Dec 2017", note: "Optimized power via main-rotor RPM and stabilator incidence at 140 kt." },
-    { title: "Controller Design for a Quadrotor UAV", where: "RPI", when: "Jan – May 2017", note: "PID vs LQR on a 2 kg quadrotor across waypoint trajectories." },
-    { title: "V/STOL Air Taxi Design", where: "IIT Kanpur", when: "Dec 2014 – May 2015", note: "Team of 7. Air-taxi design for confined urban operation." },
   ],
   publications: {
     // doi: verified against Crossref (title, authors, venue and year match)
@@ -195,14 +137,4 @@ window.PORTFOLIO_DATA = {
       { what: "1st Place, SAE College Aero-Modeling Tier I", where: "Coimbatore, India", when: "2010" },
     ],
   },
-  courses: [
-    "Rotorcraft Performance, Stability & Control",
-    "Multivariable Control Systems",
-    "Nonlinear Control Systems",
-    "Helicopter Design",
-    "Machine Learning",
-    "Systems Analysis Techniques",
-    "Advanced Design Optimization",
-    "VFS Forum 76 eVTOL Design",
-  ],
 };
