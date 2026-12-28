@@ -1139,6 +1139,8 @@ body.theme-industrial .pf-hero-lede{color:var(--pf-ink-2)}
 /* Background rotor: visible atmosphere, eased back where it sits under copy */
 .pf-rotor-bg{opacity:0.42}
 @media (max-width:1280px){.pf-rotor-bg{opacity:0.28}}
+/* Phones: the blades sit under body text all the way down, so keep them faint */
+@media (max-width:720px){.pf-rotor-bg{opacity:0.12}}
 
 /* Readability: balanced line endings in running copy */
 .pf-section p,.pf-hero-lede,.pf-pub-list li,.pf-rsx-sub,.pf-edu-thesis{text-wrap:pretty}

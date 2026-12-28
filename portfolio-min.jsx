@@ -543,7 +543,7 @@ const Portfolio = (() => {
 
     return (
       <section id="work" className="pf-section pf-fp-section">
-        <SectionHead title="Built across" accent="a decade" />
+        <SectionHead title="Selected projects" />
         <div className="pf-fp">
           {projects.map((p, i) =>
           <Reveal key={i} delay={i * 60} className="pf-fp-row">
@@ -583,10 +583,7 @@ const Portfolio = (() => {
   function Research() {
     return (
       <section id="research" className="pf-section">
-        <SectionHead
-          title="A decade of"
-          accent="rotorcraft"
-          aside={`${D.research.length} programs`} />
+        <SectionHead title="Research" />
         <div className="pf-rsx">
           {D.research.map((r, i) =>
           <Reveal key={i} delay={i * 40} className="pf-rsx-row">
