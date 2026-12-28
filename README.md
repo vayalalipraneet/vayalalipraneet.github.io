@@ -9,6 +9,7 @@ Personal portfolio site, deployed at <https://vayalalipraneet.github.io>.
 - `portfolio.js` — compiled, minified output of `portfolio-min.jsx` (loaded by the page; do not edit by hand)
 - `styles-min.css` — design system + section styles
 - `data.js` — biography, experience, publications, awards, skills (single source of truth)
+- `fonts/` — self-hosted web fonts and their licences
 - `images/` — photos and placeholders referenced by the page
 - `images/og-card.jpg` — 1200×630 social preview image (Open Graph / Twitter card)
 - `favicon.svg` — site icon

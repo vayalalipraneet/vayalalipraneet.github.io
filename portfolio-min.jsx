@@ -5,14 +5,6 @@ const Portfolio = (() => {
   const D = window.PORTFOLIO_DATA;
   const { useEffect, useState, useRef } = React;
 
-  // Fixed design tokens (formerly adjustable via a design-time tweaks panel)
-  const THEME = {
-    accent: '#55554f',
-    font: { stack: "'Archivo', system-ui, sans-serif", weight: '800' },
-    palette: { paper: '#f5f5f3', paper2: '#e6e6e1', ink: '#111111', ink2: '#26261f', ink3: '#44443f', muted: '#55554f', line: 'rgba(17,17,17,0.10)', lineStrong: 'rgba(17,17,17,0.22)', pill: '#111111', pillFg: '#e9e9e6' },
-    rotorWidth: 2100
-  };
-
   // Intrinsic image sizes (used for width/height attributes to reserve aspect ratio)
   const IMG_DIMS = {
     'images/VoloCity_Aircraft_Flying_in_Bruchsal.webp': [1200, 675],
@@ -245,32 +237,30 @@ const Portfolio = (() => {
   }
 
   const HERO_STOPS = [
-    { key: 'rpi', t: '2016–21', n: 'PhD · Rensselaer Polytechnic Institute · NY', label: 'compound helicopter drawing' },
-    { key: 'volo', t: '2021–26', n: 'Volocopter Technologies · Flight Science · DE', label: 'VoloCity' },
-    { key: 'archer', t: '2026–', n: 'Archer Aviation · GNC · DE', now: true, label: 'Archer Midnight' }
+    { t: '2016–21', n: 'PhD · Rensselaer Polytechnic Institute · NY' },
+    { t: '2021–26', n: 'Volocopter Technologies · Flight Science · DE' },
+    { t: '2026–', n: 'Archer Aviation · GNC · DE', now: true }
   ];
 
-  // Hero background: cut-out aircraft that take turns, plus a drawing shown only from its timeline stop.
+  // Hero background: cut-out aircraft that take turns.
   const HERO_LAYERS = [
     { key: 'archer', src: 'images/midnight-cutout.webp', aircraft: true },
-    { key: 'volo', src: 'images/volocity-cutout.webp', aircraft: true },
-    { key: 'rpi', src: 'images/compoundheli.webp' }
+    { key: 'volo', src: 'images/volocity-cutout.webp', aircraft: true }
   ];
   const HERO_ROTATION = ['archer', 'volo'];
   const HERO_ROTATE_MS = 5000;
 
   function Hero() {
     const line = HERO_LINE;
-    const [pick, setPick] = useState('');
-    // Midnight and VoloCity take turns every 5 s. Holds while a timeline stop is hovered or focused.
+    // Midnight and VoloCity take turns every 5 s, independent of the timeline.
     const [turn, setTurn] = useState(0);
     const [stopped, setStopped] = useState(() => prefersReducedMotion());
     useEffect(() => {
-      if (pick || stopped) return;
+      if (stopped) return;
       const id = setInterval(() => setTurn((i) => (i + 1) % HERO_ROTATION.length), HERO_ROTATE_MS);
       return () => clearInterval(id);
-    }, [pick, stopped]);
-    const shown = pick || HERO_ROTATION[turn];
+    }, [stopped]);
+    const shown = HERO_ROTATION[turn];
     return (
       <section id="top" className="pf-hero">
         <div className="pf-hero-bg" aria-hidden="true">
@@ -297,16 +287,11 @@ const Portfolio = (() => {
         </Reveal>
 
         <Reveal delay={260} className="pf-timeline">
-          {HERO_STOPS.map((st) => {
-            const inner = <><span className="pf-timeline-dot"></span><span className="pf-timeline-t">{st.t}</span><span className="pf-timeline-n">{st.n}</span></>;
-            const cls = `pf-timeline-node${st.now ? ' is-now' : ''}${shown === st.key ? ' is-shown' : ''}`;
-            return (
-              <button key={st.key} type="button" className={cls} aria-pressed={shown === st.key}
-                aria-label={`${st.t}, ${st.n}. Show the ${st.label} behind the headline`}
-                onMouseEnter={() => setPick(st.key)} onMouseLeave={() => setPick('')}
-                onFocus={() => setPick(st.key)} onBlur={() => setPick('')}
-                onClick={() => setPick(st.key)}>{inner}</button>);
-          })}
+          {HERO_STOPS.map((st) =>
+          <div key={st.t} className={`pf-timeline-node${st.now ? ' is-now' : ''}`}>
+            <span className="pf-timeline-dot"></span><span className="pf-timeline-t">{st.t}</span><span className="pf-timeline-n">{st.n}</span>
+          </div>
+          )}
           <button type="button" className="pf-hero-toggle"
             aria-label={stopped ? 'Play aircraft rotation' : 'Pause aircraft rotation'}
             onClick={() => setStopped((x) => !x)}>
@@ -810,23 +795,6 @@ const Portfolio = (() => {
 
   return function App() {
     useEffect(() => {
-      const r = document.documentElement.style;
-      r.setProperty('--pf-accent', THEME.accent);
-      r.setProperty('--pf-display', THEME.font.stack);
-      r.setProperty('--pf-display-weight', THEME.font.weight);
-      const p = THEME.palette;
-      r.setProperty('--pf-paper', p.paper);
-      r.setProperty('--pf-paper-2', p.paper2);
-      r.setProperty('--pf-ink', p.ink);
-      r.setProperty('--pf-ink-2', p.ink2);
-      r.setProperty('--pf-ink-3', p.ink3);
-      r.setProperty('--pf-muted', p.muted);
-      r.setProperty('--pf-line', p.line);
-      r.setProperty('--pf-line-strong', p.lineStrong);
-      r.setProperty('--pf-pill', p.pill);
-      r.setProperty('--pf-pill-fg', p.pillFg);
-      document.body.classList.toggle('theme-industrial', true);
-      r.setProperty('--pf-rotor-w', THEME.rotorWidth + 'px');
       // The page renders after load, so follow a shared section link once the section exists.
       const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (!target) return;
