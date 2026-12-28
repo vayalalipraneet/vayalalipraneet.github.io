@@ -7,25 +7,25 @@ const Portfolio = (() => {
 
   // Fixed design tokens (formerly adjustable via a design-time tweaks panel)
   const THEME = {
-    accent: '#71716a',
+    accent: '#55554f',
     font: { stack: "'Archivo', system-ui, sans-serif", weight: '800' },
-    palette: { paper: '#f5f5f3', paper2: '#e6e6e1', ink: '#111111', ink2: '#26261f', ink3: '#44443f', muted: '#71716a', line: 'rgba(17,17,17,0.10)', lineStrong: 'rgba(17,17,17,0.22)', pill: '#111111', pillFg: '#e9e9e6' },
+    palette: { paper: '#f5f5f3', paper2: '#e6e6e1', ink: '#111111', ink2: '#26261f', ink3: '#44443f', muted: '#55554f', line: 'rgba(17,17,17,0.10)', lineStrong: 'rgba(17,17,17,0.22)', pill: '#111111', pillFg: '#e9e9e6' },
     rotorWidth: 2100
   };
 
   // Intrinsic image sizes (used for width/height attributes to reserve aspect ratio)
   const IMG_DIMS = {
-    'images/VoloCity_Aircraft_Flying_in_Bruchsal.webp': [1920, 1080],
+    'images/VoloCity_Aircraft_Flying_in_Bruchsal.webp': [1200, 675],
     'images/compoundheli.webp': [862, 459],
     'images/praneet-headshot.webp': [600, 800],
     'images/praneet-simulator.webp': [1620, 1438],
-    'images/quad-testbench-1.webp': [1080, 1920],
-    'images/quad-testbench-3.webp': [1920, 1080],
+    'images/quad-testbench-1.webp': [900, 1600],
+    'images/quad-testbench-3.webp': [1200, 675],
     'images/rotor-isolated-hd.webp': [1435, 1391],
     'images/synchropter-rescue.webp': [1920, 986],
-    'images/uh60b.webp': [1920, 1115],
+    'images/uh60b.webp': [1200, 697],
     'images/xpro.webp': [1920, 1280],
-    'images/xr-ground-control-station.webp': [1920, 1115],
+    'images/xr-ground-control-station.webp': [1200, 697],
     'images/midnight-cutout.webp': [1642, 521],
     'images/volocity-cutout.webp': [1569, 472]
   };
@@ -194,16 +194,27 @@ const Portfolio = (() => {
     const [menuOpen, setMenuOpen] = useState(false);
     // Links are plain anchors: the URL, Back button and keyboard focus follow the section.
     const close = () => setMenuOpen(false);
+    const navRef = useRef(null);
+    const burgerRef = useRef(null);
+    // Escape closes the menu and returns focus to its button; a press outside just closes it.
+    useEffect(() => {
+      if (!menuOpen) return;
+      const onKey = (e) => {
+        if (e.key !== 'Escape') return;
+        setMenuOpen(false);
+        burgerRef.current?.focus();
+      };
+      const onPress = (e) => { if (!navRef.current?.contains(e.target)) setMenuOpen(false); };
+      document.addEventListener('keydown', onKey);
+      document.addEventListener('pointerdown', onPress);
+      return () => {
+        document.removeEventListener('keydown', onKey);
+        document.removeEventListener('pointerdown', onPress);
+      };
+    }, [menuOpen]);
     const current = (id) => active === id ? 'true' : undefined;
     return (
-      <nav className={`pf-navbar ${menuOpen ? 'is-open' : ''}`} aria-label="Main">
-        <div className="pf-navbar-menu" id="pf-navbar-menu">
-          {SECTIONS.map(([id, name]) =>
-          <a key={id} href={`#${id}`} onClick={close} aria-current={current(id)}
-          className={`pf-navbar-menu-link ${active === id ? 'is-active' : ''}`}>{name}</a>
-          )}
-          <a href="#contact" onClick={close} aria-current={current('contact')} className="pf-navbar-menu-link pf-navbar-menu-cta">Contact</a>
-        </div>
+      <nav ref={navRef} className={`pf-navbar ${menuOpen ? 'is-open' : ''}`} aria-label="Main">
         <div className="pf-navbar-bar">
           <a href="#top" onClick={close} className="pf-navbar-brand">
             Praneet Vayalali
@@ -215,12 +226,19 @@ const Portfolio = (() => {
             )}
           </div>
           <a href="#contact" onClick={close} aria-current={current('contact')} className={`pf-navbar-cta ${active === 'contact' ? 'is-active' : ''}`}>Contact</a>
-          <button type="button" className="pf-navbar-burger"
+          <button ref={burgerRef} type="button" className="pf-navbar-burger"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-controls="pf-navbar-menu"
           aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
             <span></span><span></span><span></span>
           </button>
+        </div>
+        <div className="pf-navbar-menu" id="pf-navbar-menu">
+          {SECTIONS.map(([id, name]) =>
+          <a key={id} href={`#${id}`} onClick={close} aria-current={current(id)}
+          className={`pf-navbar-menu-link ${active === id ? 'is-active' : ''}`}>{name}</a>
+          )}
+          <a href="#contact" onClick={close} aria-current={current('contact')} className="pf-navbar-menu-link pf-navbar-menu-cta">Contact</a>
         </div>
       </nav>);
 
